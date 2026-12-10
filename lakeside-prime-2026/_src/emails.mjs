@@ -57,7 +57,7 @@ export const emails = [
     subject: 'Últimas horas para aproveitar sua exclusividade Prime.',
     preheader: 'Amanhã, 21/12, as vendas do Lakeside serão abertas ao público.',
     selo: { t: 'Último dia', level: 4 },
-    h1: 'Hoje, o privilégio de escolher ainda é **seu.**',
+    h1: 'Hoje, o privilégio de\nescolher ainda é **seu.**',
     card: [
       'Chegamos ao último dia do período exclusivo de vendas do Lakeside para clientes Alcaenge Prime.',
       'Até o fim do dia, você ainda pode escolher sua unidade no novo empreendimento da Alcaenge no Central Park e aproveitar sua condição comercial especial.',
@@ -73,8 +73,8 @@ function seloHtml({ t, level }) {
   const big = level === 4;
   const pad = ['7px 16px', '8px 18px', '9px 20px', '12px 28px'][level - 1];
   const fs = [11, 12, 13, 17][level - 1];
-  const bg = big ? ORANGE : 'transparent';
-  const col = big ? '#1A1206' : '#FFFFFF';
+  const bg = 'transparent';
+  const col = '#FFFFFF';
   const bd = big ? ORANGE : (level === 3 ? AQUA : 'rgba(143,211,207,.55)');
   return `<span style="display:inline-block;padding:${pad};border:${level >= 3 ? 2 : 1}px solid ${bd};background-color:${bg};color:${col};font-family:${FONT};font-size:${fs}px;line-height:${fs + 4}px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">${esc(t)}</span>`;
 }
