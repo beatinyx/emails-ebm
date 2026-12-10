@@ -85,7 +85,7 @@ function cardParas(items) {
     : p(it, i === items.length - 1)).join('');
 }
 const card = inner => `
-          <tr><td class="px" style="padding:0 24px 18px;">
+          <tr><td class="px" style="padding:0 40px 18px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
               <td class="cardpad" style="background-color:${MIST};padding:34px 46px;">${inner}</td>
             </tr></table>
@@ -97,7 +97,7 @@ function tipos(e) {
     <div style="font-family:${FONT};font-size:19px;line-height:26px;font-weight:300;color:#FFFFFF;padding-top:6px;">${esc(t.m).replace(/^De /, 'De<br>')}</div>
   </td></tr></table></td>`;
   return `
-          <tr><td class="px" style="padding:0 18px 8px;">
+          <tr><td class="px" style="padding:0 34px 8px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${e.tipos.map(col).join('')}</tr></table>
           </td></tr>
           <tr><td align="center" style="padding:6px 24px 22px;font-family:${FONT};font-size:13px;color:${AQUA};">${esc(e.tiposNote)}</td></tr>`;
@@ -106,7 +106,7 @@ function tipos(e) {
 function box(b, level) {
   const dateSize = [30, 34, 34, 36][level - 1];
   return `
-          <tr><td class="px" style="padding:6px 24px 8px;">
+          <tr><td class="px" style="padding:6px 40px 8px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
               <td class="cardpad" align="center" style="background-color:#0A3449;background-image:linear-gradient(135deg,#0A3449 0%,#0A3449 40%,#74B5B2 165%);padding:30px 28px;border:1px solid rgba(255,255,255,.28);">
                 <div style="font-family:${FONT};font-size:12px;line-height:18px;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;font-weight:600;">${esc(b.kicker)}</div>
@@ -121,7 +121,7 @@ function box(b, level) {
 
 function button(label) {
   return `
-          <tr><td align="center" class="px" style="padding:20px 24px 40px;">
+          <tr><td align="center" class="px" style="padding:20px 40px 40px;">
             <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${CTA_URL}" style="height:58px;v-text-anchor:middle;width:552px;" arcsize="50%" stroke="f" fillcolor="${ORANGE}"><w:anchorlock/><center style="color:#FFFFFF;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">${esc(label)}</center></v:roundrect><![endif]-->
             <!--[if !mso]><!--><a href="${CTA_URL}" target="_blank" class="btn" style="display:block;background-color:${ORANGE};color:#FFFFFF;font-family:${FONT};font-size:15px;line-height:20px;font-weight:700;letter-spacing:.4px;text-decoration:none;text-align:center;padding:19px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(236,100,42,.35);mso-hide:all;">${esc(label)}</a><!--<![endif]-->
           </td></tr>`;
@@ -187,7 +187,7 @@ export function renderEmail(e, { base, sizes }) {
     .ftsite{float:none !important;margin:0 auto !important;}
     .container{width:100% !important;}
     .fluid{width:100% !important;max-width:100% !important;height:auto !important;}
-    .px{padding-left:14px !important;padding-right:14px !important;}
+    .px{padding-left:22px !important;padding-right:22px !important;}
     .cardpad{padding:26px 28px !important;}
     .h1{font-size:25px !important;line-height:32px !important;}
     .h1hero{font-size:27px !important;line-height:34px !important;}
@@ -204,11 +204,11 @@ export function renderEmail(e, { base, sizes }) {
 ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size:0;line-height:0;">
         <img src="${base}${e.hero.file}" width="${hs.w}" height="${hs.h}" alt="${esc(e.hero.alt)}" class="fluid" style="display:block;width:100%;max-width:${hs.w}px;height:auto;border:0;color:#FFFFFF;font-family:${FONT};font-size:14px;">
       </td></tr>
-`}${wrapStart(base)}${e.hero.overlay ? "" : `      <tr><td align="center" class="px" style="padding:6px 24px 20px;">${seloHtml(e.selo)}</td></tr>
-      <tr><td class="px" style="padding:0 30px 24px;text-align:center;">
+`}${wrapStart(base)}${e.hero.overlay ? "" : `      <tr><td align="center" class="px" style="padding:6px 40px 20px;">${seloHtml(e.selo)}</td></tr>
+      <tr><td class="px" style="padding:0 40px 24px;text-align:center;">
         <h1 class="h1" style="margin:0;font-family:${FONT};font-size:29px;line-height:37px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA)}</h1>
       </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level)}${button(e.cta)}
-      <tr><td class="px" style="padding:6px 24px 6px;">
+      <tr><td class="px" style="padding:6px 40px 6px;">
         <div style="height:1px;background-color:rgba(255,255,255,.25);font-size:0;line-height:0;margin-bottom:24px;">&nbsp;</div>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
           <td class="ftc" valign="middle" align="left" width="150"><img src="${base}logo-alcaenge-branco.png" width="140" height="${Math.round(140*sizes['logo-alcaenge-branco.png'].h/sizes['logo-alcaenge-branco.png'].w)}" alt="Alcaenge Construtora e Incorporadora" style="display:block;border:0;color:#FFFFFF;font-family:${FONT};font-size:16px;"></td>
@@ -223,7 +223,7 @@ ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size
           </tr></table></td>
         </tr></table>
       </td></tr>
-      <tr><td class="px" align="center" style="padding:18px 40px 36px;font-family:${FONT};font-size:11px;line-height:17px;color:#7FA3AB;">${esc(LEGAL)}</td></tr>
+      <tr><td class="px" align="center" style="padding:18px 48px 36px;font-family:${FONT};font-size:11px;line-height:17px;color:#7FA3AB;">${esc(LEGAL)}</td></tr>
       </table></td></tr>
     </table>
     <!--[if mso]></td></tr></table><![endif]-->
