@@ -134,7 +134,7 @@ function overlayHero(e, base, sizes) {
       <tr><td class="heroov" background="${bg}" width="600" height="520" valign="top" style="background-color:#0A3449;background-image:url('${bg}');background-size:600px 520px;background-repeat:no-repeat;background-position:center top;height:520px;">
         <!--[if gte mso 9]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:520px;"><v:fill type="frame" src="${bg}" color="#0A3449"/><v:textbox inset="0,0,0,0"><![endif]-->
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-          <td class="herotxt" width="300" valign="top" style="width:300px;padding:46px 0 0 36px;">
+          <td class="herotxt" width="300" valign="top" style="width:300px;padding:72px 0 0 36px;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
               <td valign="middle"><img src="${base}logo-prime.png" width="128" height="${Math.round(128*lp.h/lp.w)}" alt="Alcaenge Prime" style="display:block;border:0;color:#FFFFFF;font-family:${FONT};font-size:14px;"></td>
               <td valign="middle" style="padding:0 12px;"><div style="width:1px;height:26px;background-color:rgba(255,255,255,.4);font-size:0;line-height:0;">&nbsp;</div></td>
