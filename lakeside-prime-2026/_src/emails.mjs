@@ -136,7 +136,7 @@ function button(label, url) {
 
 // abre a faixa com a textura de água (abaixo do hero)
 function wrapStart(base, halo) {
-  if (halo) return `<tr><td class="halobg" style="padding:0;background-color:#0A3449;background-image:url(\'${base}grafismo.png\'),url(\'${base}fundo-agua.jpg\');background-size:640px 640px,600px auto;background-position:center 4px,center top;background-repeat:no-repeat;" background="${base}fundo-agua.jpg"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">`;
+  if (halo) return `<tr><td class="halobg" style="padding:0;background-color:#0A3449;background-image:url(\'${base}grafismo.png\'),url(\'${base}fundo-agua.jpg\');background-size:560px 560px,600px auto;background-position:center 4px,center top;background-repeat:no-repeat;" background="${base}fundo-agua.jpg"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">`;
   return `<tr><td style="padding:0;background-color:#0A3449;background-image:url(\'${base}fundo-agua.jpg\');background-size:600px auto;background-position:center top;background-repeat:no-repeat;" background="${base}fundo-agua.jpg"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">`;
 }
 
@@ -198,7 +198,7 @@ export function renderEmail(e, { base, sizes }) {
     .px{padding-left:22px !important;padding-right:22px !important;}
     .cardpad{padding:26px 28px !important;}
     .h1{font-size:25px !important;line-height:32px !important;}
-    .halobg{background-size:107% auto,100% auto !important;background-position:center 4px,center top !important;}
+    .halobg{background-size:93.5% auto,100% auto !important;background-position:center 4px,center top !important;}
     .h1hero{font-size:27px !important;line-height:34px !important;}
     .date{font-size:26px !important;line-height:32px !important;}
     .btn{font-size:14px !important;padding:18px 12px !important;}
