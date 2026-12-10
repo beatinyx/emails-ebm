@@ -44,4 +44,11 @@ for (const f of fs.readdirSync(IMG)) {
 // RD Station precisa de URLs absolutas: por padrão, jsDelivr servindo a pasta images/ da main (só funciona após o merge).
 // Para pré-visualizar localmente: IMG_BASE=images/ npm run build:lakeside-prime
 const base = process.env.IMG_BASE || 'https://cdn.jsdelivr.net/gh/beatinyx/emails-ebm@main/lakeside-prime-2026/images/';
-for (const e of emails) { fs.writeFileSync(path.join(OUT, e.file), renderEmail(e, { base, sizes })); console.log('html', e.file); }
+// cache-busting: ?v=<hash do arquivo> em cada imagem, para navegador/RD/CDN nunca servirem versão antiga
+import crypto from 'node:crypto';
+const ver = f => crypto.createHash('md5').update(fs.readFileSync(path.join(IMG, f))).digest('hex').slice(0, 8);
+for (const e of emails) {
+  let html = renderEmail(e, { base, sizes });
+  for (const f of fs.readdirSync(IMG)) html = html.split(base + f).join(base + f + '?v=' + ver(f));
+  fs.writeFileSync(path.join(OUT, e.file), html); console.log('html', e.file);
+}
