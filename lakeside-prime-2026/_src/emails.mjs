@@ -1,7 +1,7 @@
 // Template único + conteúdo dos 4 e-mails | Alcaenge Prime · Lakeside
 // Redação: LKS-0003-26 - RÉGUA DE EMAIL MKT PRIME.pdf
 const CTA_URL = process.env.CTA_URL || '#';
-const NAVY = '#0E1D28', DEEP = '#13303D', TEAL = '#2E8E93', AQUA = '#8FD3CF', MIST = '#EEF6F6', ORANGE = '#F7901E', INK = '#12303C';
+const NAVY = '#0A3449', DEEP = '#0A3449', TEAL = '#74B5B2', AQUA = '#74B5B2', MIST = '#EEF6F6', ORANGE = '#EC642A', INK = '#0A3449', TEALD = '#4F9693';
 const FONT = "'Montserrat','Segoe UI',Arial,Helvetica,sans-serif";
 const LEGAL = 'Imagens meramente ilustrativas. Condição comercial exclusiva para clientes Alcaenge Prime, sujeita a disponibilidade e a alterações sem aviso prévio. Consulte um corretor.';
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -66,7 +66,7 @@ export const emails = [
   },
 ];
 
-const dots = `<span style="color:${ORANGE};">&#9679;</span>`;
+const dots = '';
 
 function seloHtml({ t, level }) {
   const big = level === 4;
@@ -75,55 +75,55 @@ function seloHtml({ t, level }) {
   const bg = big ? ORANGE : 'transparent';
   const col = big ? '#1A1206' : '#FFFFFF';
   const bd = big ? ORANGE : (level === 3 ? AQUA : 'rgba(143,211,207,.55)');
-  return `<span style="display:inline-block;padding:${pad};border:${level >= 3 ? 2 : 1}px solid ${bd};border-radius:999px;background-color:${bg};color:${col};font-family:${FONT};font-size:${fs}px;line-height:${fs + 4}px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">${big ? '' : dots + '&nbsp;&nbsp;'}${esc(t)}</span>`;
+  return `<span style="display:inline-block;padding:${pad};border:${level >= 3 ? 2 : 1}px solid ${bd};background-color:${bg};color:${col};font-family:${FONT};font-size:${fs}px;line-height:${fs + 4}px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">${esc(t)}</span>`;
 }
 
-const p = (t, last) => `<p style="margin:0 0 ${last ? 0 : 16}px;font-family:${FONT};font-size:16px;line-height:26px;color:${INK};">${rich(t, TEAL)}</p>`;
+const p = (t, last) => `<p style="margin:0 0 ${last ? 0 : 16}px;font-family:${FONT};font-size:16px;line-height:26px;color:${INK};">${rich(t, TEALD)}</p>`;
 function cardParas(items) {
   return items.map((it, i) => it.h
-    ? `<p style="margin:6px 0 12px;font-family:${FONT};font-size:21px;line-height:28px;font-weight:300;color:${TEAL};">${esc(it.h)}</p>`
+    ? `<p style="margin:6px 0 12px;font-family:${FONT};font-size:21px;line-height:28px;font-weight:300;color:${TEALD};">${esc(it.h)}</p>`
     : p(it, i === items.length - 1)).join('');
 }
 const card = inner => `
-          <tr><td class="px" style="padding:0 24px 18px;background-color:${NAVY};">
+          <tr><td class="px" style="padding:0 24px 18px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-              <td class="cardpad" style="background-color:${MIST};border-radius:22px;padding:30px 30px;">${inner}</td>
+              <td class="cardpad" style="background-color:${MIST};padding:30px 30px;">${inner}</td>
             </tr></table>
           </td></tr>`;
 
 function tipos(e) {
-  const col = t => `<td width="50%" valign="top" style="padding:0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="background-color:${DEEP};border:1px solid rgba(143,211,207,.35);border-radius:18px;padding:20px 8px;">
+  const col = t => `<td width="50%" valign="top" style="padding:0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="background-color:${DEEP};border:1px solid rgba(143,211,207,.35);padding:20px 8px;">
     <div style="font-family:${FONT};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${AQUA};">${esc(t.q)}</div>
     <div style="font-family:${FONT};font-size:19px;line-height:26px;font-weight:300;color:#FFFFFF;padding-top:6px;">${esc(t.m).replace(/^De /, 'De<br>')}</div>
   </td></tr></table></td>`;
   return `
-          <tr><td class="px" style="padding:0 18px 8px;background-color:${NAVY};">
+          <tr><td class="px" style="padding:0 18px 8px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${e.tipos.map(col).join('')}</tr></table>
           </td></tr>
-          <tr><td align="center" style="padding:6px 24px 22px;background-color:${NAVY};font-family:${FONT};font-size:13px;color:${AQUA};">${esc(e.tiposNote)}</td></tr>`;
+          <tr><td align="center" style="padding:6px 24px 22px;font-family:${FONT};font-size:13px;color:${AQUA};">${esc(e.tiposNote)}</td></tr>`;
 }
 
 function box(b, level) {
   const dateSize = [30, 34, 34, 36][level - 1];
   return `
-          <tr><td class="px" style="padding:6px 24px 8px;background-color:${NAVY};">
+          <tr><td class="px" style="padding:6px 24px 8px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-              <td class="cardpad" align="center" style="background-color:${TEAL};background-image:linear-gradient(135deg,#1C6A78 0%,#2E8E93 55%,#4FB0AA 100%);border-radius:24px;padding:30px 28px;border:1px solid rgba(255,255,255,.28);">
-                <div style="font-family:${FONT};font-size:12px;line-height:18px;letter-spacing:2.5px;text-transform:uppercase;color:#D8F3F0;font-weight:600;">${dots}&nbsp; ${esc(b.kicker)}</div>
+              <td class="cardpad" align="center" style="background-color:#0A3449;background-image:linear-gradient(135deg,#0A3449 0%,#0A3449 40%,#74B5B2 165%);padding:30px 28px;border:1px solid rgba(255,255,255,.28);">
+                <div style="font-family:${FONT};font-size:12px;line-height:18px;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;font-weight:600;">${esc(b.kicker)}</div>
                 <div class="date" style="font-family:${FONT};font-size:${dateSize}px;line-height:${dateSize + 8}px;font-weight:300;color:#FFFFFF;padding:10px 0 12px;">${esc(b.date)}</div>
                 <div style="height:2px;width:46px;background-color:${ORANGE};margin:0 auto 14px;font-size:0;line-height:0;">&nbsp;</div>
                 <div style="font-family:${FONT};font-size:15px;line-height:24px;color:#F2FBFA;">${esc(b.text)}</div>
-                ${b.addr ? `<div style="margin-top:16px;padding:12px 14px;border-radius:14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:14px;line-height:20px;color:#FFFFFF;font-weight:600;">&#128205; ${esc(b.addr)}</div>` : ''}
-                ${b.wpp ? `<div style="margin-top:16px;padding:12px 14px;border-radius:14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:16px;line-height:22px;color:#FFFFFF;font-weight:700;">WhatsApp&nbsp; ${esc(b.wpp)}</div>` : ''}
+                ${b.addr ? `<div style="margin-top:16px;padding:12px 14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:14px;line-height:20px;color:#FFFFFF;font-weight:600;">&#128205; ${esc(b.addr)}</div>` : ''}
+                ${b.wpp ? `<div style="margin-top:16px;padding:12px 14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:16px;line-height:22px;color:#FFFFFF;font-weight:700;">WhatsApp&nbsp; ${esc(b.wpp)}</div>` : ''}
               </td></tr></table>
           </td></tr>`;
 }
 
 function button(label) {
   return `
-          <tr><td align="center" class="px" style="padding:20px 24px 40px;background-color:${NAVY};">
-            <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${CTA_URL}" style="height:58px;v-text-anchor:middle;width:552px;" arcsize="50%" stroke="f" fillcolor="${ORANGE}"><w:anchorlock/><center style="color:#1A1206;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">${esc(label)}</center></v:roundrect><![endif]-->
-            <!--[if !mso]><!--><a href="${CTA_URL}" target="_blank" class="btn" style="display:block;background-color:${ORANGE};color:#1A1206;font-family:${FONT};font-size:15px;line-height:20px;font-weight:700;letter-spacing:.4px;text-decoration:none;text-align:center;padding:19px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(247,144,30,.35);mso-hide:all;">${esc(label)}&nbsp;&rarr;</a><!--<![endif]-->
+          <tr><td align="center" class="px" style="padding:20px 24px 40px;">
+            <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${CTA_URL}" style="height:58px;v-text-anchor:middle;width:552px;" arcsize="50%" stroke="f" fillcolor="${ORANGE}"><w:anchorlock/><center style="color:#FFFFFF;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">${esc(label)}</center></v:roundrect><![endif]-->
+            <!--[if !mso]><!--><a href="${CTA_URL}" target="_blank" class="btn" style="display:block;background-color:${ORANGE};color:#FFFFFF;font-family:${FONT};font-size:15px;line-height:20px;font-weight:700;letter-spacing:.4px;text-decoration:none;text-align:center;padding:19px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(236,100,42,.35);mso-hide:all;">${esc(label)}&nbsp;&rarr;</a><!--<![endif]-->
           </td></tr>`;
 }
 
@@ -165,19 +165,19 @@ export function renderEmail(e, { base, sizes }) {
   <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#08141C;opacity:0;">${esc(e.preheader)}${'&#8199;&#65279;&#847; '.repeat(40)}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#08141C;"><tr><td align="center">
     <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
-    <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background-color:${NAVY};">
-      <tr><td style="background-color:${NAVY};font-size:0;line-height:0;">
+    <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" background="${base}fundo-agua.jpg" style="width:600px;max-width:600px;background-color:#0A3449;background-image:url('${base}fundo-agua.jpg');background-size:cover;background-position:center top;"
+      <tr><td style="font-size:0;line-height:0;">
         <img src="${base}${e.hero.file}" width="${hs.w}" height="${hs.h}" alt="${esc(e.hero.alt)}" class="fluid" style="display:block;width:100%;max-width:${hs.w}px;height:auto;border:0;color:#FFFFFF;font-family:${FONT};font-size:14px;">
       </td></tr>
-      <tr><td align="center" class="px" style="padding:6px 24px 20px;background-color:${NAVY};">${seloHtml(e.selo)}</td></tr>
-      <tr><td class="px" style="padding:0 30px 24px;background-color:${NAVY};text-align:center;">
+      <tr><td align="center" class="px" style="padding:6px 24px 20px;">${seloHtml(e.selo)}</td></tr>
+      <tr><td class="px" style="padding:0 30px 24px;text-align:center;">
         <h1 class="h1" style="margin:0;font-family:${FONT};font-size:29px;line-height:37px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA)}</h1>
       </td></tr>${card(cardParas(e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level)}${button(e.cta)}
-      <tr><td align="center" style="padding:6px 24px 6px;background-color:${NAVY};">
+      <tr><td align="center" style="padding:6px 24px 6px;">
         <div style="height:1px;background-color:rgba(143,211,207,.25);font-size:0;line-height:0;margin-bottom:26px;">&nbsp;</div>
         <img src="${base}logo-prime.png" width="${sizes['logo-prime.png'].w}" height="${sizes['logo-prime.png'].h}" alt="Alcaenge Prime" style="display:block;border:0;color:#FFFFFF;font-family:${FONT};font-size:16px;">
       </td></tr>
-      <tr><td class="px" align="center" style="padding:18px 40px 36px;background-color:${NAVY};font-family:${FONT};font-size:11px;line-height:17px;color:#7FA3AB;">${esc(LEGAL)}</td></tr>
+      <tr><td class="px" align="center" style="padding:18px 40px 36px;font-family:${FONT};font-size:11px;line-height:17px;color:#7FA3AB;">${esc(LEGAL)}</td></tr>
     </table>
     <!--[if mso]></td></tr></table><![endif]-->
   </td></tr></table>
