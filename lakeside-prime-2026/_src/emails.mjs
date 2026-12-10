@@ -26,11 +26,12 @@ export const emails = [
     cta: 'Descobrir minha oportunidade Prime',
   },
   {
-    file: 'email-02-oportunidade.html', hero: { file: 'hero-02.jpg', img: 'web-apt15.jpg', pos: 'center 50%', alt: 'Perspectiva ilustrada de apartamento do Lakeside.' },
+    file: 'email-02-oportunidade.html', hero: { file: 'hero-02.jpg', img: 'web-apt15.jpg', pos: 'center 50%', halo: true, alt: 'Perspectiva ilustrada de apartamento do Lakeside.' },
     subject: 'Lakeside: uma oportunidade reservada a você.',
     preheader: 'Até 20/12, clientes Alcaenge Prime têm prioridade na escolha da unidade.',
-    selo: { t: 'Exclusivo Prime · até 20/12', level: 2 },
-    h1: 'O privilégio de escolher **primeiro** é seu.',
+    selo: { t: '', level: 2 },
+    h1big: true,
+    h1: 'O privilégio de\nescolher **primeiro**\né seu.',
     card: [
       'A partir de hoje, você pode adquirir uma unidade do Lakeside, o novo empreendimento da Alcaenge no Central Park, no Pagani, em Palhoça.',
       'Seja para morar ou investir, é o momento de escolher o apartamento que melhor combina com seus planos, com a vantagem de uma condição comercial exclusiva.',
@@ -128,7 +129,8 @@ function button(label) {
 }
 
 // abre a faixa com a textura de água (abaixo do hero)
-function wrapStart(base) {
+function wrapStart(base, halo) {
+  if (halo) return `<tr><td class="halobg" style="padding:0;background-color:#0A3449;background-image:url(\'${base}grafismo.png\'),url(\'${base}fundo-agua.jpg\');background-size:640px 640px,600px auto;background-position:center -320px,center top;background-repeat:no-repeat;" background="${base}fundo-agua.jpg"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">`;
   return `<tr><td style="padding:0;background-color:#0A3449;background-image:url(\'${base}fundo-agua.jpg\');background-size:600px auto;background-position:center top;background-repeat:no-repeat;" background="${base}fundo-agua.jpg"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">`;
 }
 
@@ -190,6 +192,7 @@ export function renderEmail(e, { base, sizes }) {
     .px{padding-left:22px !important;padding-right:22px !important;}
     .cardpad{padding:26px 28px !important;}
     .h1{font-size:25px !important;line-height:32px !important;}
+    .halobg{background-size:107% auto,100% auto !important;background-position:center calc(-53.4vw),center top !important;}
     .h1hero{font-size:27px !important;line-height:34px !important;}
     .date{font-size:26px !important;line-height:32px !important;}
     .btn{font-size:14px !important;padding:18px 12px !important;}
@@ -204,9 +207,9 @@ export function renderEmail(e, { base, sizes }) {
 ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size:0;line-height:0;">
         <img src="${base}${e.hero.file}" width="${hs.w}" height="${hs.h}" alt="${esc(e.hero.alt)}" class="fluid" style="display:block;width:100%;max-width:${hs.w}px;height:auto;border:0;color:#FFFFFF;font-family:${FONT};font-size:14px;">
       </td></tr>
-`}${wrapStart(base)}${e.hero.overlay ? "" : `      <tr><td align="center" class="px" style="padding:6px 40px 20px;">${seloHtml(e.selo)}</td></tr>
-      <tr><td class="px" style="padding:0 40px 24px;text-align:center;">
-        <h1 class="h1" style="margin:0;font-family:${FONT};font-size:29px;line-height:37px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA)}</h1>
+`}${wrapStart(base, e.hero.halo)}${e.hero.overlay ? "" : `${e.selo.t ? `      <tr><td align="center" class="px" style="padding:6px 40px 20px;">${seloHtml(e.selo)}</td></tr>` : ""}
+      <tr><td class="px" style="padding:${e.h1big ? 18 : 0}px 40px 28px;text-align:center;">
+        <h1 class="h1" style="margin:0;font-family:${FONT};font-size:${e.h1big ? 38 : 29}px;line-height:${e.h1big ? 46 : 37}px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA).replace(/\n/g, "<br>")}</h1>
       </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level)}${button(e.cta)}
       <tr><td class="px" style="padding:6px 40px 6px;">
         <div style="height:1px;background-color:rgba(255,255,255,.25);font-size:0;line-height:0;margin-bottom:24px;">&nbsp;</div>

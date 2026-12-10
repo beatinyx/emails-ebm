@@ -24,12 +24,13 @@ if (!process.env.SKIP_IMAGES) {
   const { server, url } = await serve(SRC); const browser = await launch(); const page = await browser.newPage();
   await page.setViewport({ width: 600, height: 800, deviceScaleFactor: 2 });
   for (const e of emails) {
-    await page.goto(`${url}/slices.html?img=${e.hero.img}${e.hero.lg?"&lg=1":""}&pos=${encodeURIComponent(e.hero.pos)}`, { waitUntil: 'networkidle0' });
+    await page.goto(`${url}/slices.html?img=${e.hero.img}${e.hero.halo?"&halo=1":""}${e.hero.lg?"&lg=1":""}&pos=${encodeURIComponent(e.hero.pos)}`, { waitUntil: 'networkidle0' });
     await (await page.$('#hero')).screenshot({ path: path.join(IMG, e.hero.file), type: 'jpeg', quality: 84 });
   }
   await browser.close(); server.close();
   fs.copyFileSync(path.join(SRC, 'assets/logo-prime.png'), path.join(IMG, 'logo-prime.png'));
   await import('./icons.mjs');
+  { const gi = await loadImage(fs.readFileSync(path.join(SRC, 'assets/grafismo.png'))); const gc = createCanvas(gi.width, gi.height), gg = gc.getContext('2d'); gg.globalAlpha = 0.4; gg.drawImage(gi, 0, 0); fs.writeFileSync(path.join(IMG, 'grafismo.png'), gc.toBuffer('image/png')); }
   fs.copyFileSync(path.join(SRC, 'assets/rodape-branco.png'), path.join(IMG, 'logo-alcaenge-branco.png'));
   for (const n of ['ico-whatsapp.png', 'ico-site.png']) fs.copyFileSync(path.join(SRC, 'assets', n), path.join(IMG, n));
   fs.copyFileSync(path.join(SRC, 'assets/logo-lakeside.png'), path.join(IMG, 'logo-lakeside.png'));
