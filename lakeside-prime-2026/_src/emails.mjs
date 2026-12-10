@@ -176,6 +176,9 @@ export function renderEmail(e, { base, sizes }) {
     .heroov{height:auto !important;background-size:100% auto !important;background-position:center bottom !important;padding-bottom:290px !important;}
     .herotxt{width:100% !important;display:block !important;padding:26px 22px 0 !important;box-sizing:border-box;}
     .herogap{display:none !important;}
+    .ftc{display:block !important;width:100% !important;text-align:center !important;padding:6px 0 !important;}
+    .ftc img{margin:0 auto !important;}
+    .ftsite{float:none !important;margin:0 auto !important;}
     .container{width:100% !important;}
     .fluid{width:100% !important;max-width:100% !important;height:auto !important;}
     .px{padding-left:14px !important;padding-right:14px !important;}
@@ -198,9 +201,19 @@ ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size
       <tr><td class="px" style="padding:0 30px 24px;text-align:center;">
         <h1 class="h1" style="margin:0;font-family:${FONT};font-size:29px;line-height:37px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA)}</h1>
       </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level)}${button(e.cta)}
-      <tr><td align="center" style="padding:6px 24px 6px;">
-        <div style="height:1px;background-color:rgba(143,211,207,.25);font-size:0;line-height:0;margin-bottom:26px;">&nbsp;</div>
-        <img src="${base}logo-prime.png" width="${sizes['logo-prime.png'].w}" height="${sizes['logo-prime.png'].h}" alt="Alcaenge Prime" style="display:block;border:0;color:#FFFFFF;font-family:${FONT};font-size:16px;">
+      <tr><td class="px" style="padding:6px 24px 6px;">
+        <div style="height:1px;background-color:rgba(255,255,255,.25);font-size:0;line-height:0;margin-bottom:24px;">&nbsp;</div>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td class="ftc" valign="middle" align="left" width="150"><img src="${base}logo-alcaenge-branco.png" width="140" height="${Math.round(140*sizes['logo-alcaenge-branco.png'].h/sizes['logo-alcaenge-branco.png'].w)}" alt="Alcaenge Construtora e Incorporadora" style="display:block;border:0;color:#FFFFFF;font-family:${FONT};font-size:16px;"></td>
+          <td class="ftc" valign="middle" align="center"><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td style="border:2px solid #FFFFFF;padding:9px 14px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td valign="middle"><img src="${base}ico-whatsapp.png" width="22" height="22" alt="WhatsApp" style="display:block;border:0;"></td>
+            <td valign="middle" style="padding-left:10px;font-family:${FONT};font-size:15px;line-height:20px;color:#FFFFFF;font-weight:600;white-space:nowrap;"><a href="https://wa.me/5548991484492" style="color:#FFFFFF;text-decoration:none;">(48) 99148-4492</a></td>
+          </tr></table></td></tr></table></td>
+          <td class="ftc" valign="middle" align="right"><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right" class="ftsite"><tr>
+            <td valign="middle"><img src="${base}ico-site.png" width="22" height="22" alt="" style="display:block;border:0;"></td>
+            <td valign="middle" style="padding-left:8px;font-family:${FONT};font-size:14px;line-height:20px;color:#FFFFFF;"><a href="https://alcaenge.com.br" style="color:#FFFFFF;text-decoration:none;">alcaenge.com.br</a></td>
+          </tr></table></td>
+        </tr></table>
       </td></tr>
       <tr><td class="px" align="center" style="padding:18px 40px 36px;font-family:${FONT};font-size:11px;line-height:17px;color:#7FA3AB;">${esc(LEGAL)}</td></tr>
     </table>

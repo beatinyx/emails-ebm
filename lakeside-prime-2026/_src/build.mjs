@@ -28,6 +28,9 @@ if (!process.env.SKIP_IMAGES) {
   }
   await browser.close(); server.close();
   fs.copyFileSync(path.join(SRC, 'assets/logo-prime.png'), path.join(IMG, 'logo-prime.png'));
+  await import('./icons.mjs');
+  fs.copyFileSync(path.join(SRC, 'assets/rodape-branco.png'), path.join(IMG, 'logo-alcaenge-branco.png'));
+  for (const n of ['ico-whatsapp.png', 'ico-site.png']) fs.copyFileSync(path.join(SRC, 'assets', n), path.join(IMG, n));
   fs.copyFileSync(path.join(SRC, 'assets/logo-lakeside.png'), path.join(IMG, 'logo-lakeside.png'));
 }
 const sizes = {};
