@@ -1,0 +1,30 @@
+// Build dos e-mails Alcaenge Prime | Lakeside
+//   npm run build:lakeside-prime            -> imagens + HTMLs (caminhos relativos)
+//   IMG_BASE=https://.../ npm run build:lakeside-prime -> URLs absolutas
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { createCanvas, loadImage } from '@napi-rs/canvas';
+import { serve } from '../../vsm-black-2026/_src/lib.mjs';
+import puppeteer from 'puppeteer-core';
+const launch = () => puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--hide-scrollbars','--no-sandbox'] });
+import { emails, renderEmail } from './emails.mjs';
+const SRC = path.dirname(fileURLToPath(import.meta.url)), OUT = path.resolve(SRC, '..'), IMG = path.join(OUT, 'images');
+fs.mkdirSync(IMG, { recursive: true });
+if (!process.env.SKIP_IMAGES) {
+  await import('./resize.mjs');
+  const { server, url } = await serve(SRC); const browser = await launch(); const page = await browser.newPage();
+  await page.setViewport({ width: 600, height: 800, deviceScaleFactor: 2 });
+  for (const e of emails) {
+    await page.goto(`${url}/slices.html?img=${e.hero.img}&pos=${encodeURIComponent(e.hero.pos)}`, { waitUntil: 'networkidle0' });
+    await (await page.$('#hero')).screenshot({ path: path.join(IMG, e.hero.file), type: 'jpeg', quality: 84 });
+  }
+  await browser.close(); server.close();
+  fs.copyFileSync(path.join(SRC, 'assets/logo-prime.png'), path.join(IMG, 'logo-prime.png'));
+}
+const sizes = {};
+for (const f of fs.readdirSync(IMG)) {
+  const im = await loadImage(fs.readFileSync(path.join(IMG, f)));
+  const k = f === 'logo-prime.png' ? 0.5 : 1; // logo: exibida a 50% do tamanho original
+  sizes[f] = f === 'logo-prime.png' ? { w: 160, h: Math.round(160 * im.height / im.width) } : { w: Math.round(im.width / 2), h: Math.round(im.height / 2) };
+}
+const base = process.env.IMG_BASE || 'images/';
+for (const e of emails) { fs.writeFileSync(path.join(OUT, e.file), renderEmail(e, { base, sizes })); console.log('html', e.file); }
