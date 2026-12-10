@@ -14,7 +14,7 @@ export const emails = [
     subject: '[NOME], conheça o Lakeside antes de todo mundo.',
     preheader: 'O novo lançamento da Alcaenge, com acesso antecipado para clientes Prime.',
     selo: { t: '', level: 1 },
-    h1: 'Quem já faz parte da nossa **história** tem o privilégio de conhecer primeiro.',
+    h1: 'Quem já faz parte\nda nossa **história**\ntem o privilégio\nde conhecer primeiro.',
     card: [
       'Você já construiu sua história com a Alcaenge. E é por isso que queremos convidar você a conhecer, em primeira mão, o nosso próximo lançamento.',
       { h: 'Lakeside. Vida que emana, dentro e fora.' },
@@ -134,14 +134,14 @@ function overlayHero(e, base, sizes) {
       <tr><td class="heroov" background="${bg}" width="600" height="490" valign="top" style="background-color:#0A3449;background-image:url('${bg}');background-size:600px 490px;background-repeat:no-repeat;background-position:center top;height:490px;">
         <!--[if gte mso 9]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:490px;"><v:fill type="frame" src="${bg}" color="#0A3449"/><v:textbox inset="0,0,0,0"><![endif]-->
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-          <td class="herotxt" width="300" valign="top" style="width:300px;padding:72px 0 0 36px;">
+          <td class="herotxt" width="350" valign="top" style="width:350px;padding:72px 0 0 36px;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
               <td valign="middle"><img src="${base}logo-prime.png" width="128" height="${Math.round(128*lp.h/lp.w)}" alt="Alcaenge Prime" style="display:block;border:0;color:#FFFFFF;font-family:${FONT};font-size:14px;"></td>
               <td valign="middle" style="padding:0 12px;"><div style="width:1px;height:26px;background-color:rgba(255,255,255,.4);font-size:0;line-height:0;">&nbsp;</div></td>
               <td valign="middle"><img src="${base}logo-lakeside.png" width="100" height="${Math.round(100*ll.h/ll.w)}" alt="Lakeside Residence" style="display:block;border:0;color:#FFFFFF;font-family:${FONT};font-size:14px;"></td>
             </tr></table>
-            <h1 class="h1 h1hero" style="margin:34px 0 14px;font-family:${FONT};font-size:25px;line-height:32px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA)}</h1>
-            <p style="margin:0;font-family:${FONT};font-size:13.5px;line-height:21px;color:#EAF4F4;">${esc(e.card[0])}</p>
+            <h1 class="h1 h1hero" style="margin:34px 0 14px;font-family:${FONT};font-size:29px;line-height:36px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA).replace(/\n/g, "<br>")}</h1>
+            <p style="margin:0;max-width:300px;font-family:${FONT};font-size:14.5px;line-height:22px;color:#EAF4F4;">${esc(e.card[0])}</p>
           </td>
           <td class="herogap" style="font-size:0;">&nbsp;</td>
         </tr></table>
@@ -185,6 +185,7 @@ export function renderEmail(e, { base, sizes }) {
     .px{padding-left:14px !important;padding-right:14px !important;}
     .cardpad{padding:26px 28px !important;}
     .h1{font-size:25px !important;line-height:32px !important;}
+    .h1hero{font-size:27px !important;line-height:34px !important;}
     .date{font-size:26px !important;line-height:32px !important;}
     .btn{font-size:14px !important;padding:18px 12px !important;}
   }
