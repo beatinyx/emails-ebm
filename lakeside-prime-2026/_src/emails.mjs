@@ -44,11 +44,11 @@ export const emails = [
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero falar com um corretor sobre o Lakeside.'),
   },
   {
-    file: 'email-03-atendimento.html', hero: { file: 'hero-03.jpg', img: 'web-sala16.jpg', pos: 'center 55%', alt: 'Perspectiva ilustrada da sala de um apartamento do Lakeside.' },
+    file: 'email-03-atendimento.html', hero: { file: 'hero-03.jpg', img: 'web-sala16.jpg', pos: 'center 55%', halo: true, alt: 'Perspectiva ilustrada da sala de um apartamento do Lakeside.' },
     subject: 'Lakeside: o privilégio de escolher antes de todos.',
     preheader: 'Neste fim de semana, uma experiência de atendimento reservada aos clientes Alcaenge Prime.',
     selo: { t: '', level: 3 },
-    h1: 'Novas possibilidades para **viver e investir.** A escolha é sua.',
+    h1: 'Novas possibilidades\npara **viver e investir.**\nA escolha é sua.',
     card: ['No Lakeside, cada tipologia oferece uma maneira diferente de viver o Central Park.'],
     tipos: [{ q: '1 quarto', m: 'De 33,76 a 34,23 m²' }, { q: '2 quartos', m: 'De 45,58 a 55,92 m²' }],
     tiposNote: 'Opções de suíte e varanda.',
@@ -58,7 +58,7 @@ export const emails = [
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero agendar minha visita ao Lakeside.'),
   },
   {
-    file: 'email-04-ultimo-dia.html', hero: { file: 'hero-04.jpg', img: 'web-piscina.jpg', pos: 'center 60%', alt: 'Perspectiva ilustrada da piscina com prainha do Lakeside.' },
+    file: 'email-04-ultimo-dia.html', hero: { file: 'hero-04.jpg', img: 'web-piscina.jpg', pos: 'center 60%', halo: true, alt: 'Perspectiva ilustrada da piscina com prainha do Lakeside.' },
     subject: 'Últimas horas para aproveitar sua exclusividade Prime.',
     preheader: 'Amanhã, 21/12, as vendas do Lakeside serão abertas ao público.',
     selo: { t: 'Último dia', level: 4 },
@@ -213,8 +213,8 @@ export function renderEmail(e, { base, sizes }) {
 ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size:0;line-height:0;">
         <img src="${base}${e.hero.file}" width="${hs.w}" height="${hs.h}" alt="${esc(e.hero.alt)}" class="fluid" style="display:block;width:100%;max-width:${hs.w}px;height:auto;border:0;color:#FFFFFF;font-family:${FONT};font-size:14px;">
       </td></tr>
-`}${wrapStart(base, e.hero.halo)}${e.hero.overlay ? "" : `${e.selo.t ? `      <tr><td align="center" class="px" style="padding:6px 40px 20px;">${seloHtml(e.selo)}</td></tr>` : ""}
-      <tr><td class="px" style="padding:${e.h1big ? 100 : 0}px 40px 28px;text-align:center;">
+`}${wrapStart(base, e.hero.halo)}${e.hero.overlay ? "" : `${e.selo.t ? `      <tr><td align="center" class="px" style="padding:${e.hero.halo ? 100 : 6}px 40px 20px;">${seloHtml(e.selo)}</td></tr>` : ""}
+      <tr><td class="px" style="padding:${e.hero.halo && !e.selo.t ? 100 : 0}px 40px 28px;text-align:center;">
         <h1 class="h1" style="margin:0;font-family:${FONT};font-size:${e.h1big ? 38 : 29}px;line-height:${e.h1big ? 46 : 37}px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA).replace(/\n/g, "<br>")}</h1>
       </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level)}${button(e.cta, process.env.CTA_URL || e.ctaUrl)}
       <tr><td class="px" style="padding:6px 40px 6px;">
