@@ -43,7 +43,7 @@ export const emails = [
     file: 'email-03-atendimento.html', hero: { file: 'hero-03.jpg', img: 'web-sala16.jpg', pos: 'center 55%', alt: 'Perspectiva ilustrada da sala de um apartamento do Lakeside.' },
     subject: 'Lakeside: o privilégio de escolher antes de todos.',
     preheader: 'Neste fim de semana, uma experiência de atendimento reservada aos clientes Alcaenge Prime.',
-    selo: { t: 'Atendimento Prime · 19 e 20/12', level: 3 },
+    selo: { t: '', level: 3 },
     h1: 'Novas possibilidades para **viver e investir.** A escolha é sua.',
     card: ['No Lakeside, cada tipologia oferece uma maneira diferente de viver o Central Park.'],
     tipos: [{ q: '1 quarto', m: 'De 33,76 a 34,23 m²' }, { q: '2 quartos', m: 'De 45,58 a 55,92 m²' }],
@@ -57,7 +57,7 @@ export const emails = [
     subject: 'Últimas horas para aproveitar sua exclusividade Prime.',
     preheader: 'Amanhã, 21/12, as vendas do Lakeside serão abertas ao público.',
     selo: { t: 'Último dia', level: 4 },
-    h1: 'Hoje, o privilégio de escolher ainda é **seu.**',
+    h1: 'Hoje, o privilégio de\nescolher ainda é **seu.**',
     card: [
       'Chegamos ao último dia do período exclusivo de vendas do Lakeside para clientes Alcaenge Prime.',
       'Até o fim do dia, você ainda pode escolher sua unidade no novo empreendimento da Alcaenge no Central Park e aproveitar sua condição comercial especial.',
@@ -73,8 +73,8 @@ function seloHtml({ t, level }) {
   const big = level === 4;
   const pad = ['7px 16px', '8px 18px', '9px 20px', '12px 28px'][level - 1];
   const fs = [11, 12, 13, 17][level - 1];
-  const bg = big ? ORANGE : 'transparent';
-  const col = big ? '#1A1206' : '#FFFFFF';
+  const bg = 'transparent';
+  const col = '#FFFFFF';
   const bd = big ? ORANGE : (level === 3 ? AQUA : 'rgba(143,211,207,.55)');
   return `<span style="display:inline-block;padding:${pad};border:${level >= 3 ? 2 : 1}px solid ${bd};background-color:${bg};color:${col};font-family:${FONT};font-size:${fs}px;line-height:${fs + 4}px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">${esc(t)}</span>`;
 }
