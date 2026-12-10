@@ -43,7 +43,7 @@ export const emails = [
     file: 'email-03-atendimento.html', hero: { file: 'hero-03.jpg', img: 'web-sala16.jpg', pos: 'center 55%', alt: 'Perspectiva ilustrada da sala de um apartamento do Lakeside.' },
     subject: 'Lakeside: o privilégio de escolher antes de todos.',
     preheader: 'Neste fim de semana, uma experiência de atendimento reservada aos clientes Alcaenge Prime.',
-    selo: { t: 'Atendimento Prime · 19 e 20/12', level: 3 },
+    selo: { t: '', level: 3 },
     h1: 'Novas possibilidades para **viver e investir.** A escolha é sua.',
     card: ['No Lakeside, cada tipologia oferece uma maneira diferente de viver o Central Park.'],
     tipos: [{ q: '1 quarto', m: 'De 33,76 a 34,23 m²' }, { q: '2 quartos', m: 'De 45,58 a 55,92 m²' }],
