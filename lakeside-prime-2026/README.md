@@ -15,7 +15,7 @@
 2. No RD: novo e-mail, importar HTML (colar o código do arquivo).
 3. **Assunto e pré-header** são campos do RD (não vêm do HTML). Copie da tabela acima e troque `[NOME]` pela variável de primeiro nome do RD (inserir pelo botão de variável do campo de assunto).
 4. O rodapé de descadastro é adicionado pelo RD automaticamente; não há link de descadastro no HTML.
-5. Defina o link dos botões (`CTA_URL=https://... npm run build:lakeside-prime`). Hoje é `#`.
+5. Os botões abrem o WhatsApp da central (48 99148-4492) com mensagem pré-preenchida por e-mail; o rodapé leva ao WhatsApp e a alcaenge.com.br. Para outro destino em todos os botões: `CTA_URL=https://... npm run build:lakeside-prime`.
 
 ## Estrutura
 

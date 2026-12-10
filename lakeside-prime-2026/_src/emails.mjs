@@ -1,6 +1,8 @@
 // Template único + conteúdo dos 4 e-mails | Alcaenge Prime · Lakeside
 // Redação: LKS-0003-26 - RÉGUA DE EMAIL MKT PRIME.pdf
-const CTA_URL = process.env.CTA_URL || '#';
+// Botões levam ao WhatsApp da central (mensagem pré-preenchida por e-mail). CTA_URL=... sobrescreve todos.
+const WPP = t => 'https://wa.me/5548991484492?text=' + encodeURIComponent(t);
+const SITE = 'https://alcaenge.com.br';
 const NAVY = '#0A3449', DEEP = '#0A3449', TEAL = '#74B5B2', AQUA = '#74B5B2', MIST = '#EEF6F6', ORANGE = '#EC642A', INK = '#0A3449', TEALD = '#4F9693';
 const FONT = "'Montserrat','Segoe UI',Arial,Helvetica,sans-serif";
 const LEGAL = 'Imagens meramente ilustrativas. Condição comercial exclusiva para clientes Alcaenge Prime, sujeita a disponibilidade e a alterações sem aviso prévio. Consulte um corretor.';
@@ -24,6 +26,7 @@ export const emails = [
     ],
     box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Antes da abertura de vendas ao público, prevista para 21/12, você poderá escolher sua unidade e aproveitar uma condição comercial exclusiva para clientes Prime.' },
     cta: 'Descobrir minha oportunidade Prime',
+    ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero conhecer o Lakeside.'),
   },
   {
     file: 'email-02-oportunidade.html', hero: { file: 'hero-02.jpg', img: 'web-apt15.jpg', pos: 'center 50%', halo: true, alt: 'Perspectiva ilustrada de apartamento do Lakeside.' },
@@ -38,6 +41,7 @@ export const emails = [
     ],
     box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Durante esse período, as vendas são destinadas exclusivamente aos clientes Prime, antes da abertura ao público e às imobiliárias.' },
     cta: 'Falar com meu corretor',
+    ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero falar com um corretor sobre o Lakeside.'),
   },
   {
     file: 'email-03-atendimento.html', hero: { file: 'hero-03.jpg', img: 'web-sala16.jpg', pos: 'center 55%', alt: 'Perspectiva ilustrada da sala de um apartamento do Lakeside.' },
@@ -51,6 +55,7 @@ export const emails = [
     card2: ['Até 20/12, você tem a oportunidade de escolher sua unidade antes da abertura de vendas ao mercado, com uma condição comercial exclusiva.'],
     box: { kicker: 'Um atendimento especial para a sua próxima conquista', date: 'Sáb. e dom., 19 e 20/12', text: 'Nossa equipe estará à sua disposição na central de vendas, no Pagani, em Palhoça, para apresentar todos os detalhes do Lakeside.', addr: 'Av. Alexandre Coelho, 501 – Pagani' },
     cta: 'Agendar minha visita',
+    ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero agendar minha visita ao Lakeside.'),
   },
   {
     file: 'email-04-ultimo-dia.html', hero: { file: 'hero-04.jpg', img: 'web-piscina.jpg', pos: 'center 60%', alt: 'Perspectiva ilustrada da piscina com prainha do Lakeside.' },
@@ -64,6 +69,7 @@ export const emails = [
     ],
     box: { kicker: 'Amanhã, 21/12', date: 'Vendas abertas a todo o mercado', text: 'Nossa equipe está à sua disposição na central de vendas e pelo WhatsApp para acompanhar você neste momento de decisão.', wpp: '(48) 99148-4492' },
     cta: 'Quero aproveitar meu benefício Prime',
+    ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero aproveitar meu benefício no Lakeside.'),
   },
 ];
 
@@ -120,11 +126,11 @@ function box(b, level) {
           </td></tr>`;
 }
 
-function button(label) {
+function button(label, url) {
   return `
           <tr><td align="center" class="px" style="padding:20px 40px 40px;">
-            <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${CTA_URL}" style="height:58px;v-text-anchor:middle;width:552px;" arcsize="50%" stroke="f" fillcolor="${ORANGE}"><w:anchorlock/><center style="color:#FFFFFF;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">${esc(label)}</center></v:roundrect><![endif]-->
-            <!--[if !mso]><!--><a href="${CTA_URL}" target="_blank" class="btn" style="display:block;background-color:${ORANGE};color:#FFFFFF;font-family:${FONT};font-size:15px;line-height:20px;font-weight:700;letter-spacing:.4px;text-decoration:none;text-align:center;padding:19px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(236,100,42,.35);mso-hide:all;">${esc(label)}</a><!--<![endif]-->
+            <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${esc(url)}" style="height:58px;v-text-anchor:middle;width:552px;" arcsize="50%" stroke="f" fillcolor="${ORANGE}"><w:anchorlock/><center style="color:#FFFFFF;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">${esc(label)}</center></v:roundrect><![endif]-->
+            <!--[if !mso]><!--><a href="${esc(url)}" target="_blank" class="btn" style="display:block;background-color:${ORANGE};color:#FFFFFF;font-family:${FONT};font-size:15px;line-height:20px;font-weight:700;letter-spacing:.4px;text-decoration:none;text-align:center;padding:19px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(236,100,42,.35);mso-hide:all;">${esc(label)}</a><!--<![endif]-->
           </td></tr>`;
 }
 
@@ -210,19 +216,19 @@ ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size
 `}${wrapStart(base, e.hero.halo)}${e.hero.overlay ? "" : `${e.selo.t ? `      <tr><td align="center" class="px" style="padding:6px 40px 20px;">${seloHtml(e.selo)}</td></tr>` : ""}
       <tr><td class="px" style="padding:${e.h1big ? 100 : 0}px 40px 28px;text-align:center;">
         <h1 class="h1" style="margin:0;font-family:${FONT};font-size:${e.h1big ? 38 : 29}px;line-height:${e.h1big ? 46 : 37}px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA).replace(/\n/g, "<br>")}</h1>
-      </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level)}${button(e.cta)}
+      </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level)}${button(e.cta, process.env.CTA_URL || e.ctaUrl)}
       <tr><td class="px" style="padding:6px 40px 6px;">
         <div style="height:1px;background-color:rgba(255,255,255,.25);font-size:0;line-height:0;margin-bottom:24px;">&nbsp;</div>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
           <td class="ftc" valign="middle" align="left" width="150"><img src="${base}logo-alcaenge-branco.png" width="140" height="${Math.round(140*sizes['logo-alcaenge-branco.png'].h/sizes['logo-alcaenge-branco.png'].w)}" alt="Alcaenge Construtora e Incorporadora" style="display:block;border:0;color:#FFFFFF;font-family:${FONT};font-size:16px;"></td>
           <td class="ftc" valign="middle" align="center"><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td style="padding:0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-            <td valign="middle"><img src="${base}ico-whatsapp.png" width="22" height="22" alt="WhatsApp" style="display:block;border:0;"></td>
+            <td valign="middle"><a href="https://wa.me/5548991484492"><img src="${base}ico-whatsapp.png" width="22" height="22" alt="WhatsApp" style="display:block;border:0;"></a></td>
             <td valign="middle" style="padding-left:10px;font-family:${FONT};font-size:15px;line-height:20px;color:#FFFFFF;font-weight:600;white-space:nowrap;"><a href="https://wa.me/5548991484492" style="color:#FFFFFF;text-decoration:none;">(48) 99148-4492</a></td>
           </tr></table></td></tr></table></td>
           <td class="ftdiv" valign="middle" align="center" width="28"><div style="width:2px;height:40px;background-color:#EC642A;margin:0 auto;font-size:0;line-height:0;">&nbsp;</div></td>
           <td class="ftc" valign="middle" align="right"><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right" class="ftsite"><tr>
-            <td valign="middle"><img src="${base}ico-site.png" width="22" height="22" alt="" style="display:block;border:0;"></td>
-            <td valign="middle" style="padding-left:8px;font-family:${FONT};font-size:14px;line-height:20px;color:#FFFFFF;"><a href="https://alcaenge.com.br" style="color:#FFFFFF;text-decoration:none;">alcaenge.com.br</a></td>
+            <td valign="middle"><a href="${SITE}"><img src="${base}ico-site.png" width="22" height="22" alt="Site Alcaenge" style="display:block;border:0;"></a></td>
+            <td valign="middle" style="padding-left:8px;font-family:${FONT};font-size:14px;line-height:20px;color:#FFFFFF;"><a href="${SITE}" style="color:#FFFFFF;text-decoration:none;">alcaenge.com.br</a></td>
           </tr></table></td>
         </tr></table>
       </td></tr>
