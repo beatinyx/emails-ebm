@@ -78,16 +78,16 @@ function seloHtml({ t, level }) {
   return `<span style="display:inline-block;padding:${pad};border:${level >= 3 ? 2 : 1}px solid ${bd};background-color:${bg};color:${col};font-family:${FONT};font-size:${fs}px;line-height:${fs + 4}px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">${esc(t)}</span>`;
 }
 
-const p = (t, last) => `<p style="margin:0 0 ${last ? 0 : 16}px;font-family:${FONT};font-size:16px;line-height:26px;color:${INK};">${rich(t, TEALD)}</p>`;
+const p = (t, last) => `<p style="margin:0 0 ${last ? 0 : 16}px;font-family:${FONT};font-size:14.5px;line-height:24px;color:${INK};">${rich(t, TEALD)}</p>`;
 function cardParas(items) {
   return items.map((it, i) => it.h
-    ? `<p style="margin:6px 0 12px;font-family:${FONT};font-size:21px;line-height:28px;font-weight:300;color:${TEALD};">${esc(it.h)}</p>`
+    ? `<p style="margin:6px 0 12px;font-family:${FONT};font-size:19px;line-height:26px;font-weight:300;color:${TEALD};">${esc(it.h)}</p>`
     : p(it, i === items.length - 1)).join('');
 }
 const card = inner => `
           <tr><td class="px" style="padding:0 24px 18px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-              <td class="cardpad" style="background-color:${MIST};padding:30px 30px;">${inner}</td>
+              <td class="cardpad" style="background-color:${MIST};padding:34px 46px;">${inner}</td>
             </tr></table>
           </td></tr>`;
 
@@ -131,8 +131,8 @@ function overlayHero(e, base, sizes) {
   const bg = base + e.hero.file;
   const lp = sizes['logo-prime.png'], ll = sizes['logo-lakeside.png'];
   return `
-      <tr><td class="heroov" background="${bg}" width="600" height="460" valign="top" style="background-color:#0A3449;background-image:url('${bg}');background-size:600px 460px;background-repeat:no-repeat;background-position:center top;height:460px;">
-        <!--[if gte mso 9]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:460px;"><v:fill type="frame" src="${bg}" color="#0A3449"/><v:textbox inset="0,0,0,0"><![endif]-->
+      <tr><td class="heroov" background="${bg}" width="600" height="520" valign="top" style="background-color:#0A3449;background-image:url('${bg}');background-size:600px 520px;background-repeat:no-repeat;background-position:center top;height:520px;">
+        <!--[if gte mso 9]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:520px;"><v:fill type="frame" src="${bg}" color="#0A3449"/><v:textbox inset="0,0,0,0"><![endif]-->
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
           <td class="herotxt" width="300" valign="top" style="width:300px;padding:46px 0 0 36px;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
@@ -183,7 +183,7 @@ export function renderEmail(e, { base, sizes }) {
     .container{width:100% !important;}
     .fluid{width:100% !important;max-width:100% !important;height:auto !important;}
     .px{padding-left:14px !important;padding-right:14px !important;}
-    .cardpad{padding:24px 20px !important;}
+    .cardpad{padding:26px 28px !important;}
     .h1{font-size:25px !important;line-height:32px !important;}
     .date{font-size:26px !important;line-height:32px !important;}
     .btn{font-size:14px !important;padding:18px 12px !important;}
