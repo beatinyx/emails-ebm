@@ -131,8 +131,8 @@ function overlayHero(e, base, sizes) {
   const bg = base + e.hero.file;
   const lp = sizes['logo-prime.png'], ll = sizes['logo-lakeside.png'];
   return `
-      <tr><td class="heroov" background="${bg}" width="600" height="520" valign="top" style="background-color:#0A3449;background-image:url('${bg}');background-size:600px 520px;background-repeat:no-repeat;background-position:center top;height:520px;">
-        <!--[if gte mso 9]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:520px;"><v:fill type="frame" src="${bg}" color="#0A3449"/><v:textbox inset="0,0,0,0"><![endif]-->
+      <tr><td class="heroov" background="${bg}" width="600" height="490" valign="top" style="background-color:#0A3449;background-image:url('${bg}');background-size:600px 490px;background-repeat:no-repeat;background-position:center top;height:490px;">
+        <!--[if gte mso 9]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:490px;"><v:fill type="frame" src="${bg}" color="#0A3449"/><v:textbox inset="0,0,0,0"><![endif]-->
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
           <td class="herotxt" width="300" valign="top" style="width:300px;padding:72px 0 0 36px;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
