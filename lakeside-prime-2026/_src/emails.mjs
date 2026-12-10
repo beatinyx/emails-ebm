@@ -165,7 +165,7 @@ export function renderEmail(e, { base, sizes }) {
   <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#08141C;opacity:0;">${esc(e.preheader)}${'&#8199;&#65279;&#847; '.repeat(40)}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#08141C;"><tr><td align="center">
     <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
-    <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" background="${base}fundo-agua.jpg" style="width:600px;max-width:600px;background-color:#0A3449;background-image:url('${base}fundo-agua.jpg');background-size:cover;background-position:center top;"
+    <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" background="${base}fundo-agua.jpg" style="width:600px;max-width:600px;background-color:#0A3449;background-image:url('${base}fundo-agua.jpg');background-size:600px auto;background-position:center top;background-repeat:repeat-y;"
       <tr><td style="font-size:0;line-height:0;">
         <img src="${base}${e.hero.file}" width="${hs.w}" height="${hs.h}" alt="${esc(e.hero.alt)}" class="fluid" style="display:block;width:100%;max-width:${hs.w}px;height:auto;border:0;color:#FFFFFF;font-family:${FONT};font-size:14px;">
       </td></tr>

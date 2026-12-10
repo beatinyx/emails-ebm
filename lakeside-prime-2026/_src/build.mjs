@@ -11,13 +11,6 @@ const SRC = path.dirname(fileURLToPath(import.meta.url)), OUT = path.resolve(SRC
 fs.mkdirSync(IMG, { recursive: true });
 if (!process.env.SKIP_IMAGES) {
   await import('./resize.mjs');
-  const { server, url } = await serve(SRC); const browser = await launch(); const page = await browser.newPage();
-  await page.setViewport({ width: 600, height: 800, deviceScaleFactor: 2 });
-  for (const e of emails) {
-    await page.goto(`${url}/slices.html?img=${e.hero.img}&pos=${encodeURIComponent(e.hero.pos)}`, { waitUntil: 'networkidle0' });
-    await (await page.$('#hero')).screenshot({ path: path.join(IMG, e.hero.file), type: 'jpeg', quality: 84 });
-  }
-  await browser.close(); server.close();
   { // textura de água escurecida com o azul Alcaenge (#0A3449)
     const im = await loadImage(fs.readFileSync(path.join(SRC, 'assets/web-agua.jpg')));
     const W = 800, H = 2400, r = Math.max(W / im.width, H / im.height);
@@ -25,7 +18,15 @@ if (!process.env.SKIP_IMAGES) {
     g.drawImage(im, (W - im.width * r) / 2, 0, im.width * r, im.height * r);
     g.fillStyle = 'rgba(10,52,73,.80)'; g.fillRect(0, 0, W, H);
     fs.writeFileSync(path.join(IMG, 'fundo-agua.jpg'), c.toBuffer('image/jpeg', 72));
+    fs.copyFileSync(path.join(IMG, 'fundo-agua.jpg'), path.join(SRC, 'assets/fundo-agua.jpg'));
   }
+  const { server, url } = await serve(SRC); const browser = await launch(); const page = await browser.newPage();
+  await page.setViewport({ width: 600, height: 800, deviceScaleFactor: 2 });
+  for (const e of emails) {
+    await page.goto(`${url}/slices.html?img=${e.hero.img}&pos=${encodeURIComponent(e.hero.pos)}`, { waitUntil: 'networkidle0' });
+    await (await page.$('#hero')).screenshot({ path: path.join(IMG, e.hero.file), type: 'jpeg', quality: 84 });
+  }
+  await browser.close(); server.close();
   fs.copyFileSync(path.join(SRC, 'assets/logo-prime.png'), path.join(IMG, 'logo-prime.png'));
 }
 const sizes = {};
