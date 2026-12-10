@@ -177,6 +177,7 @@ export function renderEmail(e, { base, sizes }) {
     .herotxt{width:100% !important;display:block !important;padding:26px 22px 0 !important;box-sizing:border-box;}
     .herogap{display:none !important;}
     .ftc{display:block !important;width:100% !important;text-align:center !important;padding:6px 0 !important;}
+    .ftdiv{display:none !important;}
     .ftc img{margin:0 auto !important;}
     .ftsite{float:none !important;margin:0 auto !important;}
     .container{width:100% !important;}
@@ -205,10 +206,11 @@ ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size
         <div style="height:1px;background-color:rgba(255,255,255,.25);font-size:0;line-height:0;margin-bottom:24px;">&nbsp;</div>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
           <td class="ftc" valign="middle" align="left" width="150"><img src="${base}logo-alcaenge-branco.png" width="140" height="${Math.round(140*sizes['logo-alcaenge-branco.png'].h/sizes['logo-alcaenge-branco.png'].w)}" alt="Alcaenge Construtora e Incorporadora" style="display:block;border:0;color:#FFFFFF;font-family:${FONT};font-size:16px;"></td>
-          <td class="ftc" valign="middle" align="center"><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td style="border:2px solid #FFFFFF;padding:9px 14px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td class="ftc" valign="middle" align="center"><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td style="padding:0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
             <td valign="middle"><img src="${base}ico-whatsapp.png" width="22" height="22" alt="WhatsApp" style="display:block;border:0;"></td>
             <td valign="middle" style="padding-left:10px;font-family:${FONT};font-size:15px;line-height:20px;color:#FFFFFF;font-weight:600;white-space:nowrap;"><a href="https://wa.me/5548991484492" style="color:#FFFFFF;text-decoration:none;">(48) 99148-4492</a></td>
           </tr></table></td></tr></table></td>
+          <td class="ftdiv" valign="middle" align="center" width="28"><div style="width:2px;height:40px;background-color:#EC642A;margin:0 auto;font-size:0;line-height:0;">&nbsp;</div></td>
           <td class="ftc" valign="middle" align="right"><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="right" class="ftsite"><tr>
             <td valign="middle"><img src="${base}ico-site.png" width="22" height="22" alt="" style="display:block;border:0;"></td>
             <td valign="middle" style="padding-left:8px;font-family:${FONT};font-size:14px;line-height:20px;color:#FFFFFF;"><a href="https://alcaenge.com.br" style="color:#FFFFFF;text-decoration:none;">alcaenge.com.br</a></td>
