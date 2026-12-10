@@ -31,7 +31,7 @@ export const emails = [
     preheader: 'Até 20/12, clientes Alcaenge Prime têm prioridade na escolha da unidade.',
     selo: { t: '', level: 2 },
     h1big: true,
-    h1: 'O privilégio de\nescolher **primeiro**\né seu.',
+    h1: 'O privilégio de\nescolher primeiro\n**é seu.**',
     card: [
       'A partir de hoje, você pode adquirir uma unidade do Lakeside, o novo empreendimento da Alcaenge no Central Park, no Pagani, em Palhoça.',
       'Seja para morar ou investir, é o momento de escolher o apartamento que melhor combina com seus planos, com a vantagem de uma condição comercial exclusiva.',

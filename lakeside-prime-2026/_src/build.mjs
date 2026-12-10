@@ -41,5 +41,7 @@ for (const f of fs.readdirSync(IMG)) {
   const k = f === 'logo-prime.png' ? 0.5 : 1; // logo: exibida a 50% do tamanho original
   sizes[f] = f === 'logo-lakeside.png' ? { w: 120, h: Math.round(120 * im.height / im.width) } : f === 'logo-prime.png' ? { w: 160, h: Math.round(160 * im.height / im.width) } : { w: Math.round(im.width / 2), h: Math.round(im.height / 2) };
 }
-const base = process.env.IMG_BASE || 'images/';
+// RD Station precisa de URLs absolutas: por padrão, jsDelivr servindo a pasta images/ da main (só funciona após o merge).
+// Para pré-visualizar localmente: IMG_BASE=images/ npm run build:lakeside-prime
+const base = process.env.IMG_BASE || 'https://cdn.jsdelivr.net/gh/beatinyx/emails-ebm@main/lakeside-prime-2026/images/';
 for (const e of emails) { fs.writeFileSync(path.join(OUT, e.file), renderEmail(e, { base, sizes })); console.log('html', e.file); }
