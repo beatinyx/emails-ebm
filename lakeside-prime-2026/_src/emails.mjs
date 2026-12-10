@@ -10,10 +10,10 @@ const rich = (s, c) => esc(s).replace(/\*\*(.+?)\*\*/g, `<strong style="font-wei
 
 export const emails = [
   {
-    file: 'email-01-convite.html', hero: { file: 'hero-01.jpg', img: 'web-fachada.jpg', pos: 'center 38%', alt: 'Fachada do Lakeside, no Central Park, Pagani, Palhoça.' },
+    file: 'email-01-convite.html', hero: { file: 'hero-01.jpg', img: 'web-membros.jpg', pos: '0% center', lg: true, overlay: true, alt: 'Dois homens se cumprimentam em um terraço ao entardecer.' },
     subject: '[NOME], conheça o Lakeside antes de todo mundo.',
     preheader: 'O novo lançamento da Alcaenge, com acesso antecipado para clientes Prime.',
-    selo: { t: 'Acesso antecipado Prime', level: 1 },
+    selo: { t: '', level: 1 },
     h1: 'Quem já faz parte da nossa **história** tem o privilégio de conhecer primeiro.',
     card: [
       'Você já construiu sua história com a Alcaenge. E é por isso que queremos convidar você a conhecer, em primeira mão, o nosso próximo lançamento.',
@@ -127,6 +127,26 @@ function button(label) {
           </td></tr>`;
 }
 
+function overlayHero(e, base, sizes) {
+  const bg = base + e.hero.file;
+  const lp = sizes['logo-prime.png'], ll = sizes['logo-lakeside.png'];
+  return `
+      <tr><td class="heroov" background="${bg}" width="600" height="460" valign="top" style="background-color:#0A3449;background-image:url('${bg}');background-size:600px 460px;background-repeat:no-repeat;background-position:center top;height:460px;">
+        <!--[if gte mso 9]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:460px;"><v:fill type="frame" src="${bg}" color="#0A3449"/><v:textbox inset="0,0,0,0"><![endif]-->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td class="herotxt" width="300" valign="top" style="width:300px;padding:30px 0 0 30px;">
+            <img src="${base}logo-prime.png" width="${lp.w}" height="${lp.h}" alt="Alcaenge Prime" style="display:block;border:0;color:#FFFFFF;font-family:${FONT};font-size:16px;">
+            <div style="height:14px;font-size:0;line-height:0;">&nbsp;</div>
+            <img src="${base}logo-lakeside.png" width="${ll.w}" height="${ll.h}" alt="Lakeside Residence" style="display:block;border:0;color:#FFFFFF;font-family:${FONT};font-size:16px;">
+            <h1 class="h1 h1hero" style="margin:34px 0 14px;font-family:${FONT};font-size:25px;line-height:32px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA)}</h1>
+            <p style="margin:0;font-family:${FONT};font-size:13.5px;line-height:21px;color:#EAF4F4;">${esc(e.card[0])}</p>
+          </td>
+          <td class="herogap" style="font-size:0;">&nbsp;</td>
+        </tr></table>
+        <!--[if gte mso 9]></v:textbox></v:rect><![endif]-->
+      </td></tr>`;
+}
+
 export function renderEmail(e, { base, sizes }) {
   const level = e.selo.level;
   const hs = sizes[e.hero.file];
@@ -150,7 +170,10 @@ export function renderEmail(e, { base, sizes }) {
   img{-ms-interpolation-mode:bicubic;}
   a{text-decoration:none;}
   a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !important;}
-  @media only screen and (max-width:620px){
+  @media only screen and (max-width:599px){
+    .heroov{height:auto !important;background-size:100% auto !important;background-position:center bottom !important;padding-bottom:290px !important;}
+    .herotxt{width:100% !important;display:block !important;padding:26px 22px 0 !important;box-sizing:border-box;}
+    .herogap{display:none !important;}
     .container{width:100% !important;}
     .fluid{width:100% !important;max-width:100% !important;height:auto !important;}
     .px{padding-left:14px !important;padding-right:14px !important;}
@@ -166,13 +189,13 @@ export function renderEmail(e, { base, sizes }) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#08141C;"><tr><td align="center">
     <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
     <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" background="${base}fundo-agua.jpg" style="width:600px;max-width:600px;background-color:#0A3449;background-image:url('${base}fundo-agua.jpg');background-size:600px auto;background-position:center top;background-repeat:repeat-y;"
-      <tr><td style="font-size:0;line-height:0;">
+${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size:0;line-height:0;">
         <img src="${base}${e.hero.file}" width="${hs.w}" height="${hs.h}" alt="${esc(e.hero.alt)}" class="fluid" style="display:block;width:100%;max-width:${hs.w}px;height:auto;border:0;color:#FFFFFF;font-family:${FONT};font-size:14px;">
       </td></tr>
       <tr><td align="center" class="px" style="padding:6px 24px 20px;">${seloHtml(e.selo)}</td></tr>
       <tr><td class="px" style="padding:0 30px 24px;text-align:center;">
         <h1 class="h1" style="margin:0;font-family:${FONT};font-size:29px;line-height:37px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA)}</h1>
-      </td></tr>${card(cardParas(e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level)}${button(e.cta)}
+      </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level)}${button(e.cta)}
       <tr><td align="center" style="padding:6px 24px 6px;">
         <div style="height:1px;background-color:rgba(143,211,207,.25);font-size:0;line-height:0;margin-bottom:26px;">&nbsp;</div>
         <img src="${base}logo-prime.png" width="${sizes['logo-prime.png'].w}" height="${sizes['logo-prime.png'].h}" alt="Alcaenge Prime" style="display:block;border:0;color:#FFFFFF;font-family:${FONT};font-size:16px;">

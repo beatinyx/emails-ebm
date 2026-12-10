@@ -3,7 +3,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 const A = path.join(path.dirname(fileURLToPath(import.meta.url)), 'assets');
 for (const f of fs.readdirSync(A).filter(f => f.startsWith('src-'))) {
-  const out = path.join(A, f.replace('src-', 'web-'));
+  const out = path.join(A, f.replace('src-', 'web-').replace(/\.\w+$/, '.jpg'));
   if (fs.existsSync(out)) continue;
   const im = await loadImage(fs.readFileSync(path.join(A, f)));
   const w = Math.min(1600, im.width), h = Math.round(im.height * w / im.width);

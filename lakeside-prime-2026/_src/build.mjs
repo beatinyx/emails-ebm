@@ -23,17 +23,18 @@ if (!process.env.SKIP_IMAGES) {
   const { server, url } = await serve(SRC); const browser = await launch(); const page = await browser.newPage();
   await page.setViewport({ width: 600, height: 800, deviceScaleFactor: 2 });
   for (const e of emails) {
-    await page.goto(`${url}/slices.html?img=${e.hero.img}&pos=${encodeURIComponent(e.hero.pos)}`, { waitUntil: 'networkidle0' });
+    await page.goto(`${url}/slices.html?img=${e.hero.img}${e.hero.lg?"&lg=1":""}&pos=${encodeURIComponent(e.hero.pos)}`, { waitUntil: 'networkidle0' });
     await (await page.$('#hero')).screenshot({ path: path.join(IMG, e.hero.file), type: 'jpeg', quality: 84 });
   }
   await browser.close(); server.close();
   fs.copyFileSync(path.join(SRC, 'assets/logo-prime.png'), path.join(IMG, 'logo-prime.png'));
+  fs.copyFileSync(path.join(SRC, 'assets/logo-lakeside.png'), path.join(IMG, 'logo-lakeside.png'));
 }
 const sizes = {};
 for (const f of fs.readdirSync(IMG)) {
   const im = await loadImage(fs.readFileSync(path.join(IMG, f)));
   const k = f === 'logo-prime.png' ? 0.5 : 1; // logo: exibida a 50% do tamanho original
-  sizes[f] = f === 'logo-prime.png' ? { w: 160, h: Math.round(160 * im.height / im.width) } : { w: Math.round(im.width / 2), h: Math.round(im.height / 2) };
+  sizes[f] = f === 'logo-lakeside.png' ? { w: 120, h: Math.round(120 * im.height / im.width) } : f === 'logo-prime.png' ? { w: 160, h: Math.round(160 * im.height / im.width) } : { w: Math.round(im.width / 2), h: Math.round(im.height / 2) };
 }
 const base = process.env.IMG_BASE || 'images/';
 for (const e of emails) { fs.writeFileSync(path.join(OUT, e.file), renderEmail(e, { base, sizes })); console.log('html', e.file); }

@@ -9,10 +9,15 @@ body{width:600px;background:#0A3449}
 .hero .lp{position:absolute;left:28px;top:26px;height:26px}
 .hero .ll{position:absolute;right:28px;top:22px;height:34px}
 .hero .sep{position:absolute;left:50%;top:26px;width:1px;height:26px;background:rgba(255,255,255,.35)}
+.hero.lg{height:460px}
+.hero.lg .lp,.hero.lg .ll,.hero.lg .sep{display:none}
+.hero.lg .top{height:70px;background:linear-gradient(180deg,#0A3449,rgba(10,52,73,0))}
+.hero.lg .left{display:block}
+.hero .left{display:none;position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,52,73,.94) 0%,rgba(10,52,73,.82) 34%,rgba(10,52,73,.35) 54%,rgba(10,52,73,0) 70%)}
 </style></head><body>
-<div class="hero" id="hero"><img class="ph" id="ph"><div class="top"></div>
+<div class="hero" id="hero"><img class="ph" id="ph"><div class="left"></div><div class="top"></div>
 <img class="lp" src="assets/logo-prime.png"><img class="ll" src="assets/logo-lakeside.png"></div>
 <script>
 const q=new URLSearchParams(location.search);
-const i=document.getElementById('ph');i.src='assets/'+q.get('img');i.style.objectPosition=q.get('pos')||'center';
+const i=document.getElementById('ph');i.src='assets/'+q.get('img');i.style.objectPosition=q.get('pos')||'center';if(q.get('lg'))document.getElementById('hero').classList.add('lg');
 </script></body></html>
