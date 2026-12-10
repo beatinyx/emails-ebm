@@ -1,0 +1,187 @@
+// Template único + conteúdo dos 4 e-mails | Alcaenge Prime · Lakeside
+// Redação: LKS-0003-26 - RÉGUA DE EMAIL MKT PRIME.pdf
+const CTA_URL = process.env.CTA_URL || '#';
+const NAVY = '#0E1D28', DEEP = '#13303D', TEAL = '#2E8E93', AQUA = '#8FD3CF', MIST = '#EEF6F6', ORANGE = '#F7901E', INK = '#12303C';
+const FONT = "'Montserrat','Segoe UI',Arial,Helvetica,sans-serif";
+const LEGAL = 'Imagens meramente ilustrativas. Condição comercial exclusiva para clientes Alcaenge Prime, sujeita a disponibilidade e a alterações sem aviso prévio. Consulte um corretor.';
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// **negrito** vira <strong> em aqua/branco conforme o contexto
+const rich = (s, c) => esc(s).replace(/\*\*(.+?)\*\*/g, `<strong style="font-weight:700;color:${c};">$1</strong>`);
+
+export const emails = [
+  {
+    file: 'email-01-convite.html', hero: { file: 'hero-01.jpg', img: 'web-fachada.jpg', pos: 'center 38%', alt: 'Fachada do Lakeside, no Central Park, Pagani, Palhoça.' },
+    subject: '[NOME], conheça o Lakeside antes de todo mundo.',
+    preheader: 'O novo lançamento da Alcaenge, com acesso antecipado para clientes Prime.',
+    selo: { t: 'Acesso antecipado Prime', level: 1 },
+    h1: 'Quem já faz parte da nossa **história** tem o privilégio de conhecer primeiro.',
+    card: [
+      'Você já construiu sua história com a Alcaenge. E é por isso que queremos convidar você a conhecer, em primeira mão, o nosso próximo lançamento.',
+      { h: 'Lakeside. Vida que emana, dentro e fora.' },
+      'O Lakeside nasce no Central Park, um novo destino planejado no Pagani, próximo à região da Pedra Branca, em Palhoça, que tem como inspiração o encontro entre a natureza e a vida urbana do icônico parque de Nova York.',
+      'São apartamentos de 1 e 2 quartos, com opções de suíte e varanda, piscina com prainha, espaços gourmet e hall de entrada com cascata.',
+      'Uma experiência de morar que se estende para além do empreendimento, pelos caminhos, áreas verdes e espaços de convivência do Central Park.',
+    ],
+    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Antes da abertura de vendas ao público, prevista para 21/12, você poderá escolher sua unidade e aproveitar uma condição comercial exclusiva para clientes Prime.' },
+    cta: 'Descobrir minha oportunidade Prime',
+  },
+  {
+    file: 'email-02-oportunidade.html', hero: { file: 'hero-02.jpg', img: 'web-apt15.jpg', pos: 'center 50%', alt: 'Perspectiva ilustrada de apartamento do Lakeside.' },
+    subject: 'Lakeside: uma oportunidade reservada a você.',
+    preheader: 'Até 20/12, clientes Alcaenge Prime têm prioridade na escolha da unidade.',
+    selo: { t: 'Exclusivo Prime · até 20/12', level: 2 },
+    h1: 'O privilégio de escolher **primeiro** é seu.',
+    card: [
+      'A partir de hoje, você pode adquirir uma unidade do Lakeside, o novo empreendimento da Alcaenge no Central Park, no Pagani, em Palhoça.',
+      'Seja para morar ou investir, é o momento de escolher o apartamento que melhor combina com seus planos, com a vantagem de uma condição comercial exclusiva.',
+    ],
+    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Durante esse período, as vendas são destinadas exclusivamente aos clientes Prime, antes da abertura ao público e às imobiliárias.' },
+    cta: 'Falar com meu corretor',
+  },
+  {
+    file: 'email-03-atendimento.html', hero: { file: 'hero-03.jpg', img: 'web-sala16.jpg', pos: 'center 55%', alt: 'Perspectiva ilustrada da sala de um apartamento do Lakeside.' },
+    subject: 'Lakeside: o privilégio de escolher antes de todos.',
+    preheader: 'Neste fim de semana, uma experiência de atendimento reservada aos clientes Alcaenge Prime.',
+    selo: { t: 'Atendimento Prime · 19 e 20/12', level: 3 },
+    h1: 'Novas possibilidades para **viver e investir.** A escolha é sua.',
+    card: ['No Lakeside, cada tipologia oferece uma maneira diferente de viver o Central Park.'],
+    tipos: [{ q: '1 quarto', m: 'De 33,76 a 34,23 m²' }, { q: '2 quartos', m: 'De 45,58 a 55,92 m²' }],
+    tiposNote: 'Opções de suíte e varanda.',
+    card2: ['Até 20/12, você tem a oportunidade de escolher sua unidade antes da abertura de vendas ao mercado, com uma condição comercial exclusiva.'],
+    box: { kicker: 'Um atendimento especial para a sua próxima conquista', date: 'Sáb. e dom., 19 e 20/12', text: 'Nossa equipe estará à sua disposição na central de vendas, no Pagani, em Palhoça, para apresentar todos os detalhes do Lakeside.', addr: 'Av. Alexandre Coelho, 501 – Pagani' },
+    cta: 'Agendar minha visita',
+  },
+  {
+    file: 'email-04-ultimo-dia.html', hero: { file: 'hero-04.jpg', img: 'web-piscina.jpg', pos: 'center 60%', alt: 'Perspectiva ilustrada da piscina com prainha do Lakeside.' },
+    subject: 'Últimas horas para aproveitar sua exclusividade Prime.',
+    preheader: 'Amanhã, 21/12, as vendas do Lakeside serão abertas ao público.',
+    selo: { t: 'Último dia', level: 4 },
+    h1: 'Hoje, o privilégio de escolher ainda é **seu.**',
+    card: [
+      'Chegamos ao último dia do período exclusivo de vendas do Lakeside para clientes Alcaenge Prime.',
+      'Até o fim do dia, você ainda pode escolher sua unidade no novo empreendimento da Alcaenge no Central Park e aproveitar sua condição comercial especial.',
+    ],
+    box: { kicker: 'Amanhã, 21/12', date: 'Vendas abertas a todo o mercado', text: 'Nossa equipe está à sua disposição na central de vendas e pelo WhatsApp para acompanhar você neste momento de decisão.', wpp: '(48) 99148-4492' },
+    cta: 'Quero aproveitar meu benefício Prime',
+  },
+];
+
+const dots = `<span style="color:${ORANGE};">&#9679;</span>`;
+
+function seloHtml({ t, level }) {
+  const big = level === 4;
+  const pad = ['7px 16px', '8px 18px', '9px 20px', '12px 28px'][level - 1];
+  const fs = [11, 12, 13, 17][level - 1];
+  const bg = big ? ORANGE : 'transparent';
+  const col = big ? '#1A1206' : '#FFFFFF';
+  const bd = big ? ORANGE : (level === 3 ? AQUA : 'rgba(143,211,207,.55)');
+  return `<span style="display:inline-block;padding:${pad};border:${level >= 3 ? 2 : 1}px solid ${bd};border-radius:999px;background-color:${bg};color:${col};font-family:${FONT};font-size:${fs}px;line-height:${fs + 4}px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">${big ? '' : dots + '&nbsp;&nbsp;'}${esc(t)}</span>`;
+}
+
+const p = (t, last) => `<p style="margin:0 0 ${last ? 0 : 16}px;font-family:${FONT};font-size:16px;line-height:26px;color:${INK};">${rich(t, TEAL)}</p>`;
+function cardParas(items) {
+  return items.map((it, i) => it.h
+    ? `<p style="margin:6px 0 12px;font-family:${FONT};font-size:21px;line-height:28px;font-weight:300;color:${TEAL};">${esc(it.h)}</p>`
+    : p(it, i === items.length - 1)).join('');
+}
+const card = inner => `
+          <tr><td class="px" style="padding:0 24px 18px;background-color:${NAVY};">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+              <td class="cardpad" style="background-color:${MIST};border-radius:22px;padding:30px 30px;">${inner}</td>
+            </tr></table>
+          </td></tr>`;
+
+function tipos(e) {
+  const col = t => `<td width="50%" valign="top" style="padding:0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="background-color:${DEEP};border:1px solid rgba(143,211,207,.35);border-radius:18px;padding:20px 8px;">
+    <div style="font-family:${FONT};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${AQUA};">${esc(t.q)}</div>
+    <div style="font-family:${FONT};font-size:19px;line-height:26px;font-weight:300;color:#FFFFFF;padding-top:6px;">${esc(t.m).replace(/^De /, 'De<br>')}</div>
+  </td></tr></table></td>`;
+  return `
+          <tr><td class="px" style="padding:0 18px 8px;background-color:${NAVY};">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${e.tipos.map(col).join('')}</tr></table>
+          </td></tr>
+          <tr><td align="center" style="padding:6px 24px 22px;background-color:${NAVY};font-family:${FONT};font-size:13px;color:${AQUA};">${esc(e.tiposNote)}</td></tr>`;
+}
+
+function box(b, level) {
+  const dateSize = [30, 34, 34, 36][level - 1];
+  return `
+          <tr><td class="px" style="padding:6px 24px 8px;background-color:${NAVY};">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+              <td class="cardpad" align="center" style="background-color:${TEAL};background-image:linear-gradient(135deg,#1C6A78 0%,#2E8E93 55%,#4FB0AA 100%);border-radius:24px;padding:30px 28px;border:1px solid rgba(255,255,255,.28);">
+                <div style="font-family:${FONT};font-size:12px;line-height:18px;letter-spacing:2.5px;text-transform:uppercase;color:#D8F3F0;font-weight:600;">${dots}&nbsp; ${esc(b.kicker)}</div>
+                <div class="date" style="font-family:${FONT};font-size:${dateSize}px;line-height:${dateSize + 8}px;font-weight:300;color:#FFFFFF;padding:10px 0 12px;">${esc(b.date)}</div>
+                <div style="height:2px;width:46px;background-color:${ORANGE};margin:0 auto 14px;font-size:0;line-height:0;">&nbsp;</div>
+                <div style="font-family:${FONT};font-size:15px;line-height:24px;color:#F2FBFA;">${esc(b.text)}</div>
+                ${b.addr ? `<div style="margin-top:16px;padding:12px 14px;border-radius:14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:14px;line-height:20px;color:#FFFFFF;font-weight:600;">&#128205; ${esc(b.addr)}</div>` : ''}
+                ${b.wpp ? `<div style="margin-top:16px;padding:12px 14px;border-radius:14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:16px;line-height:22px;color:#FFFFFF;font-weight:700;">WhatsApp&nbsp; ${esc(b.wpp)}</div>` : ''}
+              </td></tr></table>
+          </td></tr>`;
+}
+
+function button(label) {
+  return `
+          <tr><td align="center" class="px" style="padding:20px 24px 40px;background-color:${NAVY};">
+            <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${CTA_URL}" style="height:58px;v-text-anchor:middle;width:552px;" arcsize="50%" stroke="f" fillcolor="${ORANGE}"><w:anchorlock/><center style="color:#1A1206;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">${esc(label)}</center></v:roundrect><![endif]-->
+            <!--[if !mso]><!--><a href="${CTA_URL}" target="_blank" class="btn" style="display:block;background-color:${ORANGE};color:#1A1206;font-family:${FONT};font-size:15px;line-height:20px;font-weight:700;letter-spacing:.4px;text-decoration:none;text-align:center;padding:19px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(247,144,30,.35);mso-hide:all;">${esc(label)}&nbsp;&rarr;</a><!--<![endif]-->
+          </td></tr>`;
+}
+
+export function renderEmail(e, { base, sizes }) {
+  const level = e.selo.level;
+  const hs = sizes[e.hero.file];
+  return `<!doctype html>
+<html lang="pt-BR" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no,address=no,email=no,date=no,url=no">
+<!-- ASSUNTO: ${esc(e.subject)} -->
+<!-- PRÉ-HEADER: ${esc(e.preheader)} -->
+<title>${esc(e.subject)}</title>
+<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><style>td,p,a,div{font-family:Arial,sans-serif !important;}</style><![endif]-->
+<!--[if !mso]><!--><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet"><!--<![endif]-->
+<style>
+  html,body{margin:0 !important;padding:0 !important;width:100% !important;background-color:#08141C;}
+  *{-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;}
+  table,td{mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;}
+  img{-ms-interpolation-mode:bicubic;}
+  a{text-decoration:none;}
+  a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !important;}
+  @media only screen and (max-width:620px){
+    .container{width:100% !important;}
+    .fluid{width:100% !important;max-width:100% !important;height:auto !important;}
+    .px{padding-left:14px !important;padding-right:14px !important;}
+    .cardpad{padding:24px 20px !important;}
+    .h1{font-size:25px !important;line-height:32px !important;}
+    .date{font-size:26px !important;line-height:32px !important;}
+    .btn{font-size:14px !important;padding:18px 12px !important;}
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#08141C;">
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#08141C;opacity:0;">${esc(e.preheader)}${'&#8199;&#65279;&#847; '.repeat(40)}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#08141C;"><tr><td align="center">
+    <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+    <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background-color:${NAVY};">
+      <tr><td style="background-color:${NAVY};font-size:0;line-height:0;">
+        <img src="${base}${e.hero.file}" width="${hs.w}" height="${hs.h}" alt="${esc(e.hero.alt)}" class="fluid" style="display:block;width:100%;max-width:${hs.w}px;height:auto;border:0;color:#FFFFFF;font-family:${FONT};font-size:14px;">
+      </td></tr>
+      <tr><td align="center" class="px" style="padding:6px 24px 20px;background-color:${NAVY};">${seloHtml(e.selo)}</td></tr>
+      <tr><td class="px" style="padding:0 30px 24px;background-color:${NAVY};text-align:center;">
+        <h1 class="h1" style="margin:0;font-family:${FONT};font-size:29px;line-height:37px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA)}</h1>
+      </td></tr>${card(cardParas(e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level)}${button(e.cta)}
+      <tr><td align="center" style="padding:6px 24px 6px;background-color:${NAVY};">
+        <div style="height:1px;background-color:rgba(143,211,207,.25);font-size:0;line-height:0;margin-bottom:26px;">&nbsp;</div>
+        <img src="${base}logo-prime.png" width="${sizes['logo-prime.png'].w}" height="${sizes['logo-prime.png'].h}" alt="Alcaenge Prime" style="display:block;border:0;color:#FFFFFF;font-family:${FONT};font-size:16px;">
+      </td></tr>
+      <tr><td class="px" align="center" style="padding:18px 40px 36px;background-color:${NAVY};font-family:${FONT};font-size:11px;line-height:17px;color:#7FA3AB;">${esc(LEGAL)}</td></tr>
+    </table>
+    <!--[if mso]></td></tr></table><![endif]-->
+  </td></tr></table>
+</body>
+</html>
+`;
+}
