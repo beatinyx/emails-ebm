@@ -127,12 +127,17 @@ function button(label) {
           </td></tr>`;
 }
 
+// abre a faixa com a textura de água (abaixo do hero)
+function wrapStart(base) {
+  return `<tr><td style="padding:0;background-color:#0A3449;background-image:url(\'${base}fundo-agua.jpg\');background-size:600px auto;background-position:center top;background-repeat:no-repeat;" background="${base}fundo-agua.jpg"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">`;
+}
+
 function overlayHero(e, base, sizes) {
   const bg = base + e.hero.file;
   const lp = sizes['logo-prime.png'], ll = sizes['logo-lakeside.png'];
   return `
-      <tr><td class="heroov" background="${bg}" width="600" height="490" valign="top" style="background-color:#0A3449;background-image:url('${bg}');background-size:600px 490px;background-repeat:no-repeat;background-position:center top;height:490px;">
-        <!--[if gte mso 9]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:490px;"><v:fill type="frame" src="${bg}" color="#0A3449"/><v:textbox inset="0,0,0,0"><![endif]-->
+      <tr><td class="heroov" background="${bg}" width="600" height="460" valign="top" style="background-color:#0A3449;background-image:url('${bg}');background-size:600px 460px;background-repeat:no-repeat;background-position:center top;height:460px;">
+        <!--[if gte mso 9]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:460px;"><v:fill type="frame" src="${bg}" color="#0A3449"/><v:textbox inset="0,0,0,0"><![endif]-->
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
           <td class="herotxt" width="350" valign="top" style="width:350px;padding:72px 0 0 36px;">
             <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
@@ -195,11 +200,11 @@ export function renderEmail(e, { base, sizes }) {
   <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#08141C;opacity:0;">${esc(e.preheader)}${'&#8199;&#65279;&#847; '.repeat(40)}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#08141C;"><tr><td align="center">
     <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
-    <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" background="${base}fundo-agua.jpg" style="width:600px;max-width:600px;background-color:#0A3449;background-image:url('${base}fundo-agua.jpg');background-size:600px auto;background-position:center top;background-repeat:repeat-y;"
+    <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background-color:#0A3449;"
 ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size:0;line-height:0;">
         <img src="${base}${e.hero.file}" width="${hs.w}" height="${hs.h}" alt="${esc(e.hero.alt)}" class="fluid" style="display:block;width:100%;max-width:${hs.w}px;height:auto;border:0;color:#FFFFFF;font-family:${FONT};font-size:14px;">
       </td></tr>
-      <tr><td align="center" class="px" style="padding:6px 24px 20px;">${seloHtml(e.selo)}</td></tr>
+`}${wrapStart(base)}${e.hero.overlay ? "" : `      <tr><td align="center" class="px" style="padding:6px 24px 20px;">${seloHtml(e.selo)}</td></tr>
       <tr><td class="px" style="padding:0 30px 24px;text-align:center;">
         <h1 class="h1" style="margin:0;font-family:${FONT};font-size:29px;line-height:37px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA)}</h1>
       </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level)}${button(e.cta)}
@@ -219,6 +224,7 @@ ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size
         </tr></table>
       </td></tr>
       <tr><td class="px" align="center" style="padding:18px 40px 36px;font-family:${FONT};font-size:11px;line-height:17px;color:#7FA3AB;">${esc(LEGAL)}</td></tr>
+      </table></td></tr>
     </table>
     <!--[if mso]></td></tr></table><![endif]-->
   </td></tr></table>

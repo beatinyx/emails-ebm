@@ -17,6 +17,7 @@ if (!process.env.SKIP_IMAGES) {
     const c = createCanvas(W, H), g = c.getContext('2d');
     g.drawImage(im, (W - im.width * r) / 2, 0, im.width * r, im.height * r);
     g.fillStyle = 'rgba(10,52,73,.80)'; g.fillRect(0, 0, W, H);
+    const fd = g.createLinearGradient(0, 0, 0, 220); fd.addColorStop(0, 'rgba(10,52,73,1)'); fd.addColorStop(1, 'rgba(10,52,73,0)'); g.fillStyle = fd; g.fillRect(0, 0, W, 220); // topo da textura nasce do azul escuro
     fs.writeFileSync(path.join(IMG, 'fundo-agua.jpg'), c.toBuffer('image/jpeg', 72));
     fs.copyFileSync(path.join(IMG, 'fundo-agua.jpg'), path.join(SRC, 'assets/fundo-agua.jpg'));
   }
