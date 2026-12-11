@@ -139,7 +139,7 @@ function box(b, level, base) {
                 <div style="font-family:${FONT};font-size:12px;line-height:18px;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;font-weight:600;">${esc(b.kicker)}</div>
                 <div class="date" style="font-family:${FONT};font-size:${dateSize}px;line-height:${dateSize + 8}px;font-weight:300;color:#FFFFFF;padding:10px 0 12px;">${esc(b.date).replace(/\n/g, "<br>")}</div>
                 <div style="height:2px;width:46px;background-color:${ORANGE};margin:0 auto 14px;font-size:0;line-height:0;">&nbsp;</div>
-                <div style="font-family:${FONT};font-size:15px;line-height:24px;color:#F2FBFA;">${esc(b.text)}</div>
+                <div style="max-width:410px;margin:0 auto;font-family:${FONT};font-size:15px;line-height:24px;color:#F2FBFA;">${esc(b.text).replace(/ (\S+)$/, "&nbsp;$1").replace(/ (de|da|do|e|a|o|na|no|em) (?=\S)/g, " $1&nbsp;")}</div>
                 ${b.addr ? `<div style="margin-top:16px;padding:12px 14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:14px;line-height:20px;color:#FFFFFF;font-weight:600;">&#128205; ${esc(b.addr)}</div>` : ''}
                 ${b.wpp ? `<div style="margin-top:16px;padding:12px 14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:16px;line-height:22px;color:#FFFFFF;font-weight:700;">WhatsApp&nbsp; ${esc(b.wpp)}</div>` : ''}
               </td></tr></table>
