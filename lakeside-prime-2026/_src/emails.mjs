@@ -114,14 +114,14 @@ function tipos(e) {
 function overlapCard(inner, img, base) {
   const bg = base + img;
   return `
-          <tr><td class="ovl" style="padding:0 12px 18px 40px;">
+          <tr><td class="ovl" style="padding:0 0 18px 40px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td class="ovl-sp" height="44" style="height:44px;font-size:0;line-height:0;">&nbsp;</td>
-                <td class="ovl-img" rowspan="3" width="40%" background="${bg}" style="width:40%;background-color:#0A3449;background-image:url('${bg}');background-size:cover;background-position:center;">&nbsp;</td>
+                <td class="ovl-img" rowspan="3" width="50%" background="${bg}" style="width:50%;background-color:#0A3449;background-image:url('${bg}');background-size:cover;background-position:center;">&nbsp;</td>
               </tr>
               <tr>
-                <td class="cardpad" valign="middle" style="background-color:${MIST};padding:30px 30px 30px 40px;">${inner}</td>
+                <td class="cardpad" valign="middle" style="background-color:${MIST};padding:30px 24px 30px 40px;">${inner}</td>
               </tr>
               <tr>
                 <td class="ovl-sp" height="44" style="height:44px;font-size:0;line-height:0;">&nbsp;</td>
@@ -218,7 +218,9 @@ export function renderEmail(e, { base, sizes }) {
     .px{padding-left:22px !important;padding-right:22px !important;}
     .cardpad{padding:26px 28px !important;}
     .ovl-sp{height:30px !important;}
-    .ovl{padding-left:22px !important;padding-right:6px !important;}
+    .ovl{padding-left:22px !important;padding-right:0 !important;}
+    .ovl-img{width:38% !important;}
+    .ovl .cardpad{padding:22px 14px 22px 22px !important;}
     .h1{font-size:25px !important;line-height:32px !important;}
     .halobg{background-size:93.5% auto,100% auto !important;background-position:center 4px,center top !important;}
     .h1hero{font-size:27px !important;line-height:34px !important;}
