@@ -98,9 +98,9 @@ const card = (inner, dark) => `
             </tr></table>
           </td></tr>`;
 
-function tipos(e) {
-  const col = t => `<td width="50%" valign="top" style="padding:0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="background-color:${DEEP};border:1px solid rgba(143,211,207,.35);padding:20px 8px;">
-    <div style="font-family:${FONT};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:${AQUA};">${esc(t.q)}</div>
+function tipos(e, base) {
+  const col = t => `<td width="50%" valign="top" style="padding:0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" background="${base}box-claro.jpg" style="background-color:#2F7FA8;background-image:url(\'${base}box-claro.jpg\');background-size:cover;background-position:center;border:1px solid rgba(143,211,207,.35);padding:20px 8px;">
+    <div style="font-family:${FONT};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#EAF4F4;">${esc(t.q)}</div>
     <div style="font-family:${FONT};font-size:19px;line-height:26px;font-weight:300;color:#FFFFFF;padding-top:6px;">${esc(t.m).replace(/^De /, 'De<br>')}</div>
   </td></tr></table></td>`;
   return `
@@ -216,7 +216,7 @@ ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size
 `}${wrapStart(base, e.hero.halo)}${e.hero.overlay ? "" : `${e.selo.t ? `      <tr><td align="center" class="px" style="padding:${e.hero.halo ? 100 : 6}px 40px 20px;">${seloHtml(e.selo)}</td></tr>` : ""}
       <tr><td class="px" style="padding:${e.hero.halo && !e.selo.t ? 100 : 0}px 40px 28px;text-align:center;">
         <h1 class="h1" style="margin:0;font-family:${FONT};font-size:${e.h1big ? 38 : 29}px;line-height:${e.h1big ? 46 : 37}px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA).replace(/\n/g, "<br>")}</h1>
-      </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card, !!e.hero.halo), !!e.hero.halo)}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2, !!e.hero.halo), !!e.hero.halo) : ''}${box(e.box, level, base)}${button(e.cta, process.env.CTA_URL || e.ctaUrl)}
+      </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card, !!e.hero.halo), !!e.hero.halo)}${e.tipos ? tipos(e, base) : ''}${e.card2 ? card(cardParas(e.card2, !!e.hero.halo), !!e.hero.halo) : ''}${box(e.box, level, base)}${button(e.cta, process.env.CTA_URL || e.ctaUrl)}
       <tr><td class="px" style="padding:6px 40px 6px;">
         <div style="height:1px;background-color:rgba(255,255,255,.25);font-size:0;line-height:0;margin-bottom:24px;">&nbsp;</div>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
