@@ -30,7 +30,13 @@ if (!process.env.SKIP_IMAGES) {
   await browser.close(); server.close();
   fs.copyFileSync(path.join(SRC, 'assets/logo-prime.png'), path.join(IMG, 'logo-prime.png'));
   await import('./icons.mjs');
-  fs.copyFileSync(path.join(SRC, 'assets/grafismo.png'), path.join(IMG, 'grafismo.png')); // aréola: arte final (com degradê próprio)
+  { // aréola: arte final + fade forte para baixo
+    const gi = await loadImage(fs.readFileSync(path.join(SRC, 'assets/grafismo.png'))); const gc = createCanvas(gi.width, gi.height), gg = gc.getContext('2d');
+    gg.drawImage(gi, 0, 0); gg.globalCompositeOperation = 'destination-in';
+    const mk = gg.createLinearGradient(0, 0, 0, gi.height); mk.addColorStop(0, 'rgba(0,0,0,1)'); mk.addColorStop(0.4, 'rgba(0,0,0,.65)'); mk.addColorStop(0.75, 'rgba(0,0,0,.12)'); mk.addColorStop(1, 'rgba(0,0,0,0)');
+    gg.fillStyle = mk; gg.fillRect(0, 0, gi.width, gi.height);
+    fs.writeFileSync(path.join(IMG, 'grafismo.png'), gc.toBuffer('image/png'));
+  }
   fs.copyFileSync(path.join(SRC, 'assets/rodape-branco.png'), path.join(IMG, 'logo-alcaenge-branco.png'));
   for (const n of ['ico-whatsapp.png', 'ico-site.png']) fs.copyFileSync(path.join(SRC, 'assets', n), path.join(IMG, n));
   fs.copyFileSync(path.join(SRC, 'assets/logo-lakeside.png'), path.join(IMG, 'logo-lakeside.png'));
