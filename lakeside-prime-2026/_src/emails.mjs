@@ -68,7 +68,7 @@ export const emails = [
       'Chegamos ao último dia do período exclusivo de vendas do Lakeside para clientes Alcaenge Prime.',
       'Até o fim do dia, você ainda pode escolher sua unidade no novo empreendimento da Alcaenge no Central Park e aproveitar sua condição comercial especial.',
     ],
-    box: { kicker: 'Amanhã, 21/12', date: 'Vendas abertas a todo o mercado', text: 'Nossa equipe está à sua disposição na central de vendas e pelo WhatsApp para acompanhar você neste momento de decisão.', wpp: '(48) 99148-4492' },
+    box: { kicker: 'Amanhã, 21/12', date: 'Vendas abertas a\ntodo o mercado', text: 'Nossa equipe está à sua disposição na central de vendas e pelo WhatsApp para acompanhar você neste momento de decisão.', wpp: '(48) 99148-4492' },
     cta: 'Quero aproveitar meu benefício Prime',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero aproveitar meu benefício no Lakeside.'),
   },
@@ -101,7 +101,7 @@ const card = (inner, dark) => `
 
 // tipologias: dois quadros com contorno branco, dentro do cartão azul
 function tipos(e) {
-  const col = t => `<td width="50%" valign="top" style="padding:0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="border:1.5px solid #FFFFFF;padding:20px 8px;">
+  const col = t => `<td width="50%" valign="top" style="padding:0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="border:1.5px solid ${AQUA};padding:20px 8px;">
     <div style="font-family:${FONT};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#EAF4F4;">${esc(t.q)}</div>
     <div style="font-family:${FONT};font-size:19px;line-height:26px;font-weight:300;color:#FFFFFF;padding-top:6px;">${esc(t.m).replace(/^De /, 'De<br>')}</div>
   </td></tr></table></td>`;
@@ -137,9 +137,9 @@ function box(b, level, base) {
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
               <td class="cardpad" align="center" background="${base}box-bg.jpg" style="background-color:#1F5F85;background-image:url(\'${base}box-bg.jpg\');background-size:cover;background-position:center;padding:30px 28px;border:1px solid rgba(255,255,255,.28);">
                 <div style="font-family:${FONT};font-size:12px;line-height:18px;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;font-weight:600;">${esc(b.kicker)}</div>
-                <div class="date" style="font-family:${FONT};font-size:${dateSize}px;line-height:${dateSize + 8}px;font-weight:300;color:#FFFFFF;padding:10px 0 12px;">${esc(b.date)}</div>
+                <div class="date" style="font-family:${FONT};font-size:${dateSize}px;line-height:${dateSize + 8}px;font-weight:300;color:#FFFFFF;padding:10px 0 12px;">${esc(b.date).replace(/\n/g, "<br>")}</div>
                 <div style="height:2px;width:46px;background-color:${ORANGE};margin:0 auto 14px;font-size:0;line-height:0;">&nbsp;</div>
-                <div style="font-family:${FONT};font-size:15px;line-height:24px;color:#F2FBFA;">${esc(b.text)}</div>
+                <div style="max-width:410px;margin:0 auto;font-family:${FONT};font-size:15px;line-height:24px;color:#F2FBFA;">${esc(b.text).replace(/ (\S+)$/, "&nbsp;$1").replace(/ (de|da|do|e|a|o|na|no|em) (?=\S)/g, " $1&nbsp;")}</div>
                 ${b.addr ? `<div style="margin-top:16px;padding:12px 14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:14px;line-height:20px;color:#FFFFFF;font-weight:600;">&#128205; ${esc(b.addr)}</div>` : ''}
                 ${b.wpp ? `<div style="margin-top:16px;padding:12px 14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:16px;line-height:22px;color:#FFFFFF;font-weight:700;">WhatsApp&nbsp; ${esc(b.wpp)}</div>` : ''}
               </td></tr></table>
