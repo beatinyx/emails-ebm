@@ -52,6 +52,7 @@ export const emails = [
     card: ['No Lakeside, cada tipologia oferece uma maneira diferente de viver o Central Park.'],
     tipos: [{ q: '1 quarto', m: 'De 33,76 a 34,23 m²' }, { q: '2 quartos', m: 'De 45,58 a 55,92 m²' }],
     tiposNote: 'Opções de suíte e varanda.',
+    card2img: 'ambiente-sala.jpg',
     card2: ['Até 20/12, você tem a oportunidade de escolher sua unidade antes da abertura de vendas ao mercado, com uma condição comercial exclusiva.'],
     box: { kicker: 'Um atendimento especial para a sua próxima conquista', date: 'Sáb. e dom., 19 e 20/12', text: 'Nossa equipe estará à sua disposição na central de vendas, no Pagani, em Palhoça, para apresentar todos os detalhes do Lakeside.', addr: 'Av. Alexandre Coelho, 501 – Pagani' },
     cta: 'Agendar minha visita',
@@ -107,6 +108,26 @@ function tipos(e) {
   return `
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:22px;"><tr>${e.tipos.map(col).join('')}</tr></table>
               <p style="margin:14px 0 0;text-align:center;font-family:${FONT};font-size:13px;line-height:20px;color:${AQUA};">${esc(e.tiposNote)}</p>`;
+}
+
+// cartão claro com foto sobreposta: a foto ocupa a coluna da direita e sai para fora do cartão (acima e abaixo)
+function overlapCard(inner, img, base) {
+  const bg = base + img;
+  return `
+          <tr><td class="ovl" style="padding:0 12px 18px 40px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td class="ovl-sp" height="44" style="height:44px;font-size:0;line-height:0;">&nbsp;</td>
+                <td class="ovl-img" rowspan="3" width="40%" background="${bg}" style="width:40%;background-color:#0A3449;background-image:url('${bg}');background-size:cover;background-position:center;">&nbsp;</td>
+              </tr>
+              <tr>
+                <td class="cardpad" valign="middle" style="background-color:${MIST};padding:30px 30px 30px 40px;">${inner}</td>
+              </tr>
+              <tr>
+                <td class="ovl-sp" height="44" style="height:44px;font-size:0;line-height:0;">&nbsp;</td>
+              </tr>
+            </table>
+          </td></tr>`;
 }
 
 function box(b, level, base) {
@@ -196,6 +217,8 @@ export function renderEmail(e, { base, sizes }) {
     .fluid{width:100% !important;max-width:100% !important;height:auto !important;}
     .px{padding-left:22px !important;padding-right:22px !important;}
     .cardpad{padding:26px 28px !important;}
+    .ovl-sp{height:30px !important;}
+    .ovl{padding-left:22px !important;padding-right:6px !important;}
     .h1{font-size:25px !important;line-height:32px !important;}
     .halobg{background-size:93.5% auto,100% auto !important;background-position:center 4px,center top !important;}
     .h1hero{font-size:27px !important;line-height:34px !important;}
@@ -215,7 +238,7 @@ ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size
 `}${wrapStart(base, e.hero.halo)}${e.hero.overlay ? "" : `${e.selo.t ? `      <tr><td align="center" class="px" style="padding:${e.hero.halo ? 100 : 6}px 40px 20px;">${seloHtml(e.selo)}</td></tr>` : ""}
       <tr><td class="px" style="padding:${e.hero.halo && !e.selo.t ? 100 : 0}px 40px 28px;text-align:center;">
         <h1 class="h1" style="margin:0;font-family:${FONT};font-size:${e.h1big ? 38 : 29}px;line-height:${e.h1big ? 46 : 37}px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA).replace(/\n/g, "<br>")}</h1>
-      </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card, !!e.hero.halo) + (e.tipos ? tipos(e) : ''), !!e.hero.halo)}${e.card2 ? card(cardParas(e.card2, !!e.hero.halo), !!e.hero.halo) : ''}${box(e.box, level, base)}${button(e.cta, process.env.CTA_URL || e.ctaUrl)}
+      </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card, !!e.hero.halo) + (e.tipos ? tipos(e) : ''), !!e.hero.halo)}${e.card2 ? overlapCard(cardParas(e.card2, false), e.card2img, base) : ''}${box(e.box, level, base)}${button(e.cta, process.env.CTA_URL || e.ctaUrl)}
       <tr><td class="px" style="padding:6px 40px 6px;">
         <div style="height:1px;background-color:rgba(255,255,255,.25);font-size:0;line-height:0;margin-bottom:24px;">&nbsp;</div>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
