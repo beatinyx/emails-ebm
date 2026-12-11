@@ -110,12 +110,12 @@ function tipos(e) {
           <tr><td align="center" style="padding:6px 24px 22px;font-family:${FONT};font-size:13px;color:${AQUA};">${esc(e.tiposNote)}</td></tr>`;
 }
 
-function box(b, level) {
+function box(b, level, base) {
   const dateSize = [30, 34, 34, 36][level - 1];
   return `
           <tr><td class="px" style="padding:6px 40px 8px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-              <td class="cardpad" align="center" style="background-color:#0A3449;background-image:linear-gradient(135deg,#0A3449 0%,#0A3449 40%,#74B5B2 165%);padding:30px 28px;border:1px solid rgba(255,255,255,.28);">
+              <td class="cardpad" align="center" background="${base}box-bg.jpg" style="background-color:#1F5F85;background-image:url(\'${base}box-bg.jpg\');background-size:cover;background-position:center;padding:30px 28px;border:1px solid rgba(255,255,255,.28);">
                 <div style="font-family:${FONT};font-size:12px;line-height:18px;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;font-weight:600;">${esc(b.kicker)}</div>
                 <div class="date" style="font-family:${FONT};font-size:${dateSize}px;line-height:${dateSize + 8}px;font-weight:300;color:#FFFFFF;padding:10px 0 12px;">${esc(b.date)}</div>
                 <div style="height:2px;width:46px;background-color:${ORANGE};margin:0 auto 14px;font-size:0;line-height:0;">&nbsp;</div>
@@ -216,7 +216,7 @@ ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size
 `}${wrapStart(base, e.hero.halo)}${e.hero.overlay ? "" : `${e.selo.t ? `      <tr><td align="center" class="px" style="padding:${e.hero.halo ? 100 : 6}px 40px 20px;">${seloHtml(e.selo)}</td></tr>` : ""}
       <tr><td class="px" style="padding:${e.hero.halo && !e.selo.t ? 100 : 0}px 40px 28px;text-align:center;">
         <h1 class="h1" style="margin:0;font-family:${FONT};font-size:${e.h1big ? 38 : 29}px;line-height:${e.h1big ? 46 : 37}px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA).replace(/\n/g, "<br>")}</h1>
-      </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level)}${button(e.cta, process.env.CTA_URL || e.ctaUrl)}
+      </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level, base)}${button(e.cta, process.env.CTA_URL || e.ctaUrl)}
       <tr><td class="px" style="padding:6px 40px 6px;">
         <div style="height:1px;background-color:rgba(255,255,255,.25);font-size:0;line-height:0;margin-bottom:24px;">&nbsp;</div>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
