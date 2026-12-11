@@ -85,16 +85,16 @@ function seloHtml({ t, level }) {
   return `<span style="display:inline-block;padding:${pad};border:${level >= 3 ? 2 : 1}px solid ${bd};background-color:${bg};color:${col};font-family:${FONT};font-size:${fs}px;line-height:${fs + 4}px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">${esc(t)}</span>`;
 }
 
-const p = (t, last) => `<p style="margin:0 0 ${last ? 0 : 16}px;font-family:${FONT};font-size:14.5px;line-height:24px;color:${INK};">${rich(t, TEALD)}</p>`;
-function cardParas(items) {
+const p = (t, last, dark) => `<p style="margin:0 0 ${last ? 0 : 16}px;font-family:${FONT};font-size:14.5px;line-height:24px;color:${dark ? '#EAF4F4' : INK};">${rich(t, dark ? TEAL : TEALD)}</p>`;
+function cardParas(items, dark) {
   return items.map((it, i) => it.h
-    ? `<p style="margin:6px 0 12px;font-family:${FONT};font-size:19px;line-height:26px;font-weight:300;color:${TEALD};">${esc(it.h)}</p>`
-    : p(it, i === items.length - 1)).join('');
+    ? `<p style="margin:6px 0 12px;font-family:${FONT};font-size:19px;line-height:26px;font-weight:300;color:${dark ? TEAL : TEALD};">${esc(it.h)}</p>`
+    : p(it, i === items.length - 1, dark)).join('');
 }
-const card = inner => `
+const card = (inner, dark) => `
           <tr><td class="px" style="padding:0 40px 18px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-              <td class="cardpad" style="background-color:${MIST};padding:34px 46px;">${inner}</td>
+              <td class="cardpad" style="background-color:${dark ? NAVY : MIST};${dark ? 'border:1px solid rgba(255,255,255,.22);' : ''}padding:34px 46px;">${inner}</td>
             </tr></table>
           </td></tr>`;
 
@@ -216,7 +216,7 @@ ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size
 `}${wrapStart(base, e.hero.halo)}${e.hero.overlay ? "" : `${e.selo.t ? `      <tr><td align="center" class="px" style="padding:${e.hero.halo ? 100 : 6}px 40px 20px;">${seloHtml(e.selo)}</td></tr>` : ""}
       <tr><td class="px" style="padding:${e.hero.halo && !e.selo.t ? 100 : 0}px 40px 28px;text-align:center;">
         <h1 class="h1" style="margin:0;font-family:${FONT};font-size:${e.h1big ? 38 : 29}px;line-height:${e.h1big ? 46 : 37}px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA).replace(/\n/g, "<br>")}</h1>
-      </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card))}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2)) : ''}${box(e.box, level, base)}${button(e.cta, process.env.CTA_URL || e.ctaUrl)}
+      </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card, !!e.hero.halo), !!e.hero.halo)}${e.tipos ? tipos(e) : ''}${e.card2 ? card(cardParas(e.card2, !!e.hero.halo), !!e.hero.halo) : ''}${box(e.box, level, base)}${button(e.cta, process.env.CTA_URL || e.ctaUrl)}
       <tr><td class="px" style="padding:6px 40px 6px;">
         <div style="height:1px;background-color:rgba(255,255,255,.25);font-size:0;line-height:0;margin-bottom:24px;">&nbsp;</div>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
