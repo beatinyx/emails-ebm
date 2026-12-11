@@ -35,6 +35,10 @@ if (!process.env.SKIP_IMAGES) {
     bg.drawImage(bi, 800, 250, 1000, 500, 0, 0, 1040, 520); bg.fillStyle = 'rgba(10,52,73,.28)'; bg.fillRect(0, 0, 1040, 520);
     const bj = bc.toBuffer('image/jpeg', 84); fs.writeFileSync(path.join(IMG, 'box-bg.jpg'), bj); fs.writeFileSync(path.join(SRC, 'assets/box-bg.jpg'), bj);
   }
+  { // foto do ambiente (e-mail 3): recorte vertical
+    const ai = await loadImage(fs.readFileSync(path.join(SRC, 'assets/web-ambiente.jpg'))); const ac = createCanvas(640, 640), ag = ac.getContext('2d');
+    ag.drawImage(ai, 640, 180, 900, 900, 0, 0, 640, 640); fs.writeFileSync(path.join(IMG, 'ambiente-sala.jpg'), ac.toBuffer('image/jpeg', 84));
+  }
   { // aréola: arte final + fade forte para baixo
     const gi = await loadImage(fs.readFileSync(path.join(SRC, 'assets/grafismo.png'))); const gc = createCanvas(gi.width, gi.height), gg = gc.getContext('2d');
     gg.drawImage(gi, 0, 0); gg.globalCompositeOperation = 'destination-in';
