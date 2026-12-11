@@ -101,7 +101,7 @@ const card = (inner, dark) => `
 
 // tipologias: dois quadros com contorno branco, dentro do cartão azul
 function tipos(e) {
-  const col = t => `<td width="50%" valign="top" style="padding:0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="border:1.5px solid #FFFFFF;padding:20px 8px;">
+  const col = t => `<td width="50%" valign="top" style="padding:0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="border:1.5px solid ${AQUA};padding:20px 8px;">
     <div style="font-family:${FONT};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#EAF4F4;">${esc(t.q)}</div>
     <div style="font-family:${FONT};font-size:19px;line-height:26px;font-weight:300;color:#FFFFFF;padding-top:6px;">${esc(t.m).replace(/^De /, 'De<br>')}</div>
   </td></tr></table></td>`;
