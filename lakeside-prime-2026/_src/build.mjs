@@ -35,11 +35,6 @@ if (!process.env.SKIP_IMAGES) {
     bg.drawImage(bi, 800, 250, 1000, 500, 0, 0, 1040, 520); bg.fillStyle = 'rgba(10,52,73,.28)'; bg.fillRect(0, 0, 1040, 520);
     const bj = bc.toBuffer('image/jpeg', 84); fs.writeFileSync(path.join(IMG, 'box-bg.jpg'), bj); fs.writeFileSync(path.join(SRC, 'assets/box-bg.jpg'), bj);
   }
-  { // fundo claro (tipologias): zona mais clara do degradê azul
-    const bi = await loadImage(fs.readFileSync(path.join(SRC, 'assets/src-gradiente.webp'))); const bc = createCanvas(520, 260), bg = bc.getContext('2d');
-    bg.drawImage(bi, 100, 640, 900, 450, 0, 0, 520, 260); bg.fillStyle = 'rgba(10,52,73,.14)'; bg.fillRect(0, 0, 520, 260);
-    const bj = bc.toBuffer('image/jpeg', 84); fs.writeFileSync(path.join(IMG, 'box-claro.jpg'), bj);
-  }
   { // aréola: arte final + fade forte para baixo
     const gi = await loadImage(fs.readFileSync(path.join(SRC, 'assets/grafismo.png'))); const gc = createCanvas(gi.width, gi.height), gg = gc.getContext('2d');
     gg.drawImage(gi, 0, 0); gg.globalCompositeOperation = 'destination-in';
