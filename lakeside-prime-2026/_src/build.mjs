@@ -30,7 +30,18 @@ if (!process.env.SKIP_IMAGES) {
   await browser.close(); server.close();
   fs.copyFileSync(path.join(SRC, 'assets/logo-prime.png'), path.join(IMG, 'logo-prime.png'));
   await import('./icons.mjs');
-  { const gi = await loadImage(fs.readFileSync(path.join(SRC, 'assets/grafismo.png'))); const gc = createCanvas(gi.width, gi.height), gg = gc.getContext('2d'); gg.drawImage(gi, 0, 0); gg.globalCompositeOperation = 'destination-in'; const mk = gg.createLinearGradient(0, 0, 0, gi.height); mk.addColorStop(0, 'rgba(0,0,0,.55)'); mk.addColorStop(0.35, 'rgba(0,0,0,.35)'); mk.addColorStop(0.75, 'rgba(0,0,0,.06)'); mk.addColorStop(1, 'rgba(0,0,0,0)'); gg.fillStyle = mk; gg.fillRect(0, 0, gi.width, gi.height); fs.writeFileSync(path.join(IMG, 'grafismo.png'), gc.toBuffer('image/png')); }
+  { // fundo dos boxes: recorte do degradê azul, levemente escurecido
+    const bi = await loadImage(fs.readFileSync(path.join(SRC, 'assets/src-gradiente.webp'))); const bc = createCanvas(1040, 520), bg = bc.getContext('2d');
+    bg.drawImage(bi, 800, 250, 1000, 500, 0, 0, 1040, 520); bg.fillStyle = 'rgba(10,52,73,.28)'; bg.fillRect(0, 0, 1040, 520);
+    const bj = bc.toBuffer('image/jpeg', 84); fs.writeFileSync(path.join(IMG, 'box-bg.jpg'), bj); fs.writeFileSync(path.join(SRC, 'assets/box-bg.jpg'), bj);
+  }
+  { // aréola: arte final + fade forte para baixo
+    const gi = await loadImage(fs.readFileSync(path.join(SRC, 'assets/grafismo.png'))); const gc = createCanvas(gi.width, gi.height), gg = gc.getContext('2d');
+    gg.drawImage(gi, 0, 0); gg.globalCompositeOperation = 'destination-in';
+    const mk = gg.createLinearGradient(0, 0, 0, gi.height); mk.addColorStop(0, 'rgba(0,0,0,1)'); mk.addColorStop(0.4, 'rgba(0,0,0,.65)'); mk.addColorStop(0.75, 'rgba(0,0,0,.12)'); mk.addColorStop(1, 'rgba(0,0,0,0)');
+    gg.fillStyle = mk; gg.fillRect(0, 0, gi.width, gi.height);
+    fs.writeFileSync(path.join(IMG, 'grafismo.png'), gc.toBuffer('image/png'));
+  }
   fs.copyFileSync(path.join(SRC, 'assets/rodape-branco.png'), path.join(IMG, 'logo-alcaenge-branco.png'));
   for (const n of ['ico-whatsapp.png', 'ico-site.png']) fs.copyFileSync(path.join(SRC, 'assets', n), path.join(IMG, n));
   fs.copyFileSync(path.join(SRC, 'assets/logo-lakeside.png'), path.join(IMG, 'logo-lakeside.png'));
