@@ -14,32 +14,32 @@ export const emails = [
   {
     file: 'email-01-convite.html', hero: { file: 'hero-01.jpg', img: 'web-membros.jpg', pos: '0% center', lg: true, overlay: true, alt: 'Dois homens se cumprimentam em um terraço ao entardecer.' },
     subject: '[NOME], conheça o Lakeside antes de todo mundo.',
-    preheader: 'O novo lançamento da Alcaenge, com acesso antecipado para clientes Prime.',
+    preheader: 'O novo lançamento da Alcaenge, com acesso antecipado para clientes Alcaenge Prime.',
     selo: { t: '', level: 1 },
     h1: 'Quem já faz parte\nda nossa **história**\ntem o privilégio\nde conhecer primeiro.',
     card: [
       'Você já construiu sua história com a Alcaenge. E é por isso que queremos convidar você a conhecer, em primeira mão, o nosso próximo lançamento.',
-      { h: 'Lakeside. Vida que emana, dentro e fora.' },
+      { h: 'Lakeside. Vida que emana dentro e fora.' },
       'O Lakeside nasce no Central Park, um novo destino planejado no Pagani, próximo à região da Pedra Branca, em Palhoça, que tem como inspiração o encontro entre a natureza e a vida urbana do icônico parque de Nova York.',
       'São apartamentos de 1 e 2 quartos, com opções de suíte e varanda, piscina com prainha, espaços gourmet e hall de entrada com cascata.',
       'Uma experiência de morar que se estende para além do empreendimento, pelos caminhos, áreas verdes e espaços de convivência do Central Park.',
     ],
-    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Antes da abertura de vendas ao público, prevista para 21/12, você poderá escolher sua unidade e aproveitar uma condição comercial exclusiva para clientes Prime.' },
-    cta: 'Descobrir minha oportunidade Prime',
+    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Antes da abertura de vendas ao público, prevista para 21/12, você poderá escolher sua unidade e aproveitar uma condição comercial exclusiva para clientes Alcaenge Prime.' },
+    cta: 'Descobrir minha oportunidade Alcaenge Prime',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero conhecer o Lakeside.'),
   },
   {
-    file: 'email-02-oportunidade.html', hero: { file: 'hero-02.jpg', img: 'web-apt15.jpg', pos: 'center 50%', halo: true, alt: 'Perspectiva ilustrada de apartamento do Lakeside.' },
+    file: 'email-02-oportunidade.html', hero: { file: 'hero-02.jpg', img: 'web-fachada.jpg', pos: 'center 35%', halo: true, alt: 'Fachada do Lakeside, no Central Park, Pagani, Palhoça.' },
     subject: 'Lakeside: uma oportunidade reservada a você.',
     preheader: 'Até 20/12, clientes Alcaenge Prime têm prioridade na escolha da unidade.',
     selo: { t: '', level: 2 },
     h1big: true,
     h1: 'O privilégio de\nescolher primeiro\n**é seu.**',
     card: [
-      'A partir de hoje, você pode adquirir uma unidade do Lakeside, o novo empreendimento da Alcaenge no Central Park, no Pagani, em Palhoça.',
+      'A partir de hoje, você pode reservar uma unidade no Lakeside, o novo empreendimento da Alcaenge no Central Park, no Pagani, em Palhoça.',
       'Seja para morar ou investir, é o momento de escolher o apartamento que melhor combina com seus planos, com a vantagem de uma condição comercial exclusiva.',
     ],
-    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Durante esse período, as vendas são destinadas exclusivamente aos clientes Prime, antes da abertura ao público e às imobiliárias.' },
+    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Durante esse período, as vendas são destinadas exclusivamente aos clientes Alcaenge Prime, antes da abertura ao público e às imobiliárias.' },
     cta: 'Falar com meu corretor',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero falar com um corretor sobre o Lakeside.'),
   },
@@ -60,7 +60,7 @@ export const emails = [
   },
   {
     file: 'email-04-ultimo-dia.html', hero: { file: 'hero-04.jpg', img: 'web-piscina.jpg', pos: 'center 60%', halo: true, alt: 'Perspectiva ilustrada da piscina com prainha do Lakeside.' },
-    subject: 'Últimas horas para aproveitar sua exclusividade Prime.',
+    subject: 'Últimas horas para aproveitar sua exclusividade Alcaenge Prime.',
     preheader: 'Amanhã, 21/12, as vendas do Lakeside serão abertas ao público.',
     selo: { t: 'Último dia', level: 4 },
     h1: 'Hoje, o privilégio de\nescolher ainda é **seu.**',
@@ -68,8 +68,8 @@ export const emails = [
       'Chegamos ao último dia do período exclusivo de vendas do Lakeside para clientes Alcaenge Prime.',
       'Até o fim do dia, você ainda pode escolher sua unidade no novo empreendimento da Alcaenge no Central Park e aproveitar sua condição comercial especial.',
     ],
-    box: { kicker: 'Amanhã, 21/12', date: 'Vendas abertas a todo o mercado', text: 'Nossa equipe está à sua disposição na central de vendas e pelo WhatsApp para acompanhar você neste momento de decisão.', wpp: '(48) 99148-4492' },
-    cta: 'Quero aproveitar meu benefício Prime',
+    box: { kicker: 'Amanhã, 21/12', date: 'Vendas abertas a\ntodo o mercado', text: 'Nossa equipe está à sua disposição na central de vendas e pelo WhatsApp para acompanhar você neste momento de decisão.', wpp: '(48) 99148-4492' },
+    cta: 'Quero aproveitar meu benefício Alcaenge Prime',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero aproveitar meu benefício no Lakeside.'),
   },
 ];
@@ -101,7 +101,7 @@ const card = (inner, dark) => `
 
 // tipologias: dois quadros com contorno branco, dentro do cartão azul
 function tipos(e) {
-  const col = t => `<td width="50%" valign="top" style="padding:0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="border:1.5px solid #FFFFFF;padding:20px 8px;">
+  const col = t => `<td width="50%" valign="top" style="padding:0 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" style="border:1.5px solid ${AQUA};padding:20px 8px;">
     <div style="font-family:${FONT};font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#EAF4F4;">${esc(t.q)}</div>
     <div style="font-family:${FONT};font-size:19px;line-height:26px;font-weight:300;color:#FFFFFF;padding-top:6px;">${esc(t.m).replace(/^De /, 'De<br>')}</div>
   </td></tr></table></td>`;
@@ -137,9 +137,9 @@ function box(b, level, base) {
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
               <td class="cardpad" align="center" background="${base}box-bg.jpg" style="background-color:#1F5F85;background-image:url(\'${base}box-bg.jpg\');background-size:cover;background-position:center;padding:30px 28px;border:1px solid rgba(255,255,255,.28);">
                 <div style="font-family:${FONT};font-size:12px;line-height:18px;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;font-weight:600;">${esc(b.kicker)}</div>
-                <div class="date" style="font-family:${FONT};font-size:${dateSize}px;line-height:${dateSize + 8}px;font-weight:300;color:#FFFFFF;padding:10px 0 12px;">${esc(b.date)}</div>
+                <div class="date" style="font-family:${FONT};font-size:${dateSize}px;line-height:${dateSize + 8}px;font-weight:300;color:#FFFFFF;padding:10px 0 12px;">${esc(b.date).replace(/\n/g, "<br>")}</div>
                 <div style="height:2px;width:46px;background-color:${ORANGE};margin:0 auto 14px;font-size:0;line-height:0;">&nbsp;</div>
-                <div style="font-family:${FONT};font-size:15px;line-height:24px;color:#F2FBFA;">${esc(b.text)}</div>
+                <div style="max-width:410px;margin:0 auto;font-family:${FONT};font-size:15px;line-height:24px;color:#F2FBFA;">${esc(b.text).replace(/ (\S+)$/, "&nbsp;$1").replace(/ (de|da|do|e|a|o|na|no|em) (?=\S)/g, " $1&nbsp;")}</div>
                 ${b.addr ? `<div style="margin-top:16px;padding:12px 14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:14px;line-height:20px;color:#FFFFFF;font-weight:600;">&#128205; ${esc(b.addr)}</div>` : ''}
                 ${b.wpp ? `<div style="margin-top:16px;padding:12px 14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:16px;line-height:22px;color:#FFFFFF;font-weight:700;">WhatsApp&nbsp; ${esc(b.wpp)}</div>` : ''}
               </td></tr></table>
