@@ -29,7 +29,7 @@ export const emails = [
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero conhecer o Lakeside.'),
   },
   {
-    file: 'email-02-oportunidade.html', hero: { file: 'hero-02.jpg', img: 'web-fachada.jpg', pos: 'center 35%', halo: true, alt: 'Fachada do Lakeside, no Central Park, Pagani, Palhoça.' },
+    file: 'email-02-oportunidade.html', hero: { file: 'hero-02.jpg', img: 'web-fachada2.jpg', pos: 'center 30%', halo: true, alt: 'Fachada do Lakeside, no Central Park, Pagani, Palhoça.' },
     subject: 'Lakeside: uma oportunidade reservada a você.',
     preheader: 'Até 20/12, clientes Alcaenge Prime têm prioridade na escolha da unidade.',
     selo: { t: '', level: 2 },
