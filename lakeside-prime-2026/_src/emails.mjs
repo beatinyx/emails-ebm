@@ -39,7 +39,7 @@ export const emails = [
       'A partir de hoje, você pode reservar uma unidade no Lakeside, o novo empreendimento da Alcaenge no Central Park, no Pagani, em Palhoça.',
       'Seja para morar ou investir, é o momento de escolher o apartamento que melhor combina com seus planos, com a vantagem de uma condição comercial exclusiva.',
     ],
-    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Durante esse período, as vendas são destinadas exclusivamente aos clientes Alcaenge Prime, antes da abertura ao público e às imobiliárias.' },
+    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Durante esse período, as reservas são destinadas exclusivamente aos clientes Alcaenge Prime, antes da abertura ao público e às imobiliárias.' },
     cta: 'Falar com meu corretor',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero falar com um corretor sobre o Lakeside.'),
   },
