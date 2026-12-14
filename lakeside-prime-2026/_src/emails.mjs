@@ -54,7 +54,7 @@ export const emails = [
     tiposNote: 'Opções de suíte e varanda.',
     card2img: 'ambiente-sala.jpg',
     card2: ['Até 20/12, você tem a oportunidade de escolher sua unidade antes da abertura de reservas ao mercado, com uma condição comercial exclusiva.'],
-    box: { date: 'Procure seu corretor e\ngaranta sua próxima conquista.', dsize: 28, softbreak: true, text: 'Neste sábado e domingo, 19 e 20/12, você, Cliente Alcaenge Prime, pode conhecer todos os detalhes do Lakeside.', addr: 'Av. Alexandre Coelho, 501 – Pagani' },
+    box: { date: 'Procure seu corretor e\ngaranta sua próxima conquista.', dsize: 28, softbreak: true, text: 'Você, que é Cliente Alcaenge Prime, pode conhecer todos os detalhes do Lakeside em primeira mão.', addr: 'Av. Alexandre Coelho, 501 – Pagani' },
     cta: 'Agendar minha visita',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero agendar minha visita ao Lakeside.'),
   },
