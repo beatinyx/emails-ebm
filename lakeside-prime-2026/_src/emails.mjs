@@ -29,14 +29,14 @@ export const emails = [
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero conhecer o Lakeside.'),
   },
   {
-    file: 'email-02-oportunidade.html', hero: { file: 'hero-02.jpg', img: 'web-apt15.jpg', pos: 'center 50%', halo: true, alt: 'Perspectiva ilustrada de apartamento do Lakeside.' },
+    file: 'email-02-oportunidade.html', hero: { file: 'hero-02.jpg', img: 'web-fachada.jpg', pos: 'center 35%', halo: true, alt: 'Fachada do Lakeside, no Central Park, Pagani, Palhoça.' },
     subject: 'Lakeside: uma oportunidade reservada a você.',
     preheader: 'Até 20/12, clientes Alcaenge Prime têm prioridade na escolha da unidade.',
     selo: { t: '', level: 2 },
     h1big: true,
     h1: 'O privilégio de\nescolher primeiro\n**é seu.**',
     card: [
-      'A partir de hoje, você pode adquirir uma unidade do Lakeside, o novo empreendimento da Alcaenge no Central Park, no Pagani, em Palhoça.',
+      'A partir de hoje, você pode reservar uma unidade no Lakeside, o novo empreendimento da Alcaenge no Central Park, no Pagani, em Palhoça.',
       'Seja para morar ou investir, é o momento de escolher o apartamento que melhor combina com seus planos, com a vantagem de uma condição comercial exclusiva.',
     ],
     box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Durante esse período, as vendas são destinadas exclusivamente aos clientes Alcaenge Prime, antes da abertura ao público e às imobiliárias.' },
