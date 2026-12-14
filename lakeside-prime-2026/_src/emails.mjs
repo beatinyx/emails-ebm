@@ -54,7 +54,7 @@ export const emails = [
     tiposNote: 'Opções de suíte e varanda.',
     card2img: 'ambiente-sala.jpg',
     card2: ['Até 20/12, você tem a oportunidade de escolher sua unidade antes da abertura de reservas ao mercado, com uma condição comercial exclusiva.'],
-    box: { kicker: 'Um atendimento especial para a sua próxima conquista', date: 'Sáb. e dom., 19 e 20/12', text: 'Nossa equipe estará à sua disposição na central de vendas, no Pagani, em Palhoça, para apresentar todos os detalhes do Lakeside.', addr: 'Av. Alexandre Coelho, 501 – Pagani' },
+    box: { date: 'Procure seu corretor e\ngaranta sua próxima conquista.', dsize: 28, softbreak: true, text: 'Neste sábado e domingo, 19 e 20/12, você, Cliente Alcaenge Prime, pode conhecer todos os detalhes do Lakeside.', addr: 'Av. Alexandre Coelho, 501 – Pagani' },
     cta: 'Agendar minha visita',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero agendar minha visita ao Lakeside.'),
   },
@@ -131,13 +131,13 @@ function overlapCard(inner, img, base) {
 }
 
 function box(b, level, base) {
-  const dateSize = [30, 34, 34, 36][level - 1];
+  const dateSize = b.dsize || [30, 34, 34, 36][level - 1];
   return `
           <tr><td class="px" style="padding:6px 40px 8px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
               <td class="cardpad" align="center" background="${base}box-bg.jpg" style="background-color:#1F5F85;background-image:url(\'${base}box-bg.jpg\');background-size:cover;background-position:center;padding:30px 28px;border:1px solid rgba(255,255,255,.28);">
-                <div style="font-family:${FONT};font-size:12px;line-height:18px;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;font-weight:600;">${esc(b.kicker)}</div>
-                <div class="date" style="font-family:${FONT};font-size:${dateSize}px;line-height:${dateSize + 8}px;font-weight:300;color:#FFFFFF;padding:10px 0 12px;">${esc(b.date).replace(/\n/g, "<br>")}</div>
+                ${b.kicker ? `<div style="font-family:${FONT};font-size:12px;line-height:18px;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;font-weight:600;">${esc(b.kicker)}</div>` : ""}
+                <div class="date" style="font-family:${FONT};font-size:${dateSize}px;line-height:${dateSize + 8}px;font-weight:300;color:#FFFFFF;padding:10px 0 12px;">${esc(b.date).replace(/\n/g, b.softbreak ? ' <br class="dbr">' : "<br>")}</div>
                 <div style="height:2px;width:46px;background-color:${ORANGE};margin:0 auto 14px;font-size:0;line-height:0;">&nbsp;</div>
                 <div style="max-width:410px;margin:0 auto;font-family:${FONT};font-size:15px;line-height:24px;color:#F2FBFA;">${esc(b.text).replace(/ (\S+)$/, "&nbsp;$1").replace(/ (de|da|do|e|a|o|na|no|em) (?=\S)/g, " $1&nbsp;")}</div>
                 ${b.addr ? `<div style="margin-top:16px;padding:12px 14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:14px;line-height:20px;color:#FFFFFF;font-weight:600;">&#128205; ${esc(b.addr)}</div>` : ''}
@@ -218,6 +218,7 @@ export function renderEmail(e, { base, sizes }) {
     .px{padding-left:22px !important;padding-right:22px !important;}
     .cardpad{padding:26px 28px !important;}
     .ovl-sp{height:30px !important;}
+    .dbr{display:none !important;}
     .ovl{padding-left:22px !important;padding-right:0 !important;}
     .ovl-img{width:38% !important;}
     .ovl .cardpad{padding:22px 14px 22px 22px !important;}
