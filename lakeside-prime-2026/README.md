@@ -7,7 +7,7 @@
 | `email-01-convite.html` | [NOME], conheça o Lakeside antes de todo mundo. | O novo lançamento da Alcaenge, com acesso antecipado para clientes Alcaenge Prime. |
 | `email-02-oportunidade.html` | Lakeside: uma oportunidade reservada a você. | Até 20/12, clientes Alcaenge Prime têm prioridade na escolha da unidade. |
 | `email-03-atendimento.html` | Lakeside: o privilégio de escolher antes de todos. | Neste fim de semana, uma experiência de atendimento reservada aos clientes Alcaenge Prime. |
-| `email-04-ultimo-dia.html` | Últimas horas para aproveitar sua exclusividade Alcaenge Prime. | Amanhã, 21/12, as vendas do Lakeside serão abertas ao público. |
+| `email-04-ultimo-dia.html` | Últimas horas para aproveitar sua exclusividade Alcaenge Prime. | Amanhã, 21/12, as reservas do Lakeside serão abertas ao público. |
 
 ## Subir no RD Station Marketing
 

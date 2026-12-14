@@ -24,7 +24,7 @@ export const emails = [
       'São apartamentos de 1 e 2 quartos, com opções de suíte e varanda, piscina com prainha, espaços gourmet e hall de entrada com cascata.',
       'Uma experiência de morar que se estende para além do empreendimento, pelos caminhos, áreas verdes e espaços de convivência do Central Park.',
     ],
-    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Antes da abertura de vendas ao público, prevista para 21/12, você poderá escolher sua unidade e aproveitar uma condição comercial exclusiva para clientes Alcaenge Prime.' },
+    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Antes da abertura de reservas ao público, prevista para 21/12, você poderá escolher sua unidade e aproveitar uma condição comercial exclusiva para clientes Alcaenge Prime.' },
     cta: 'Descobrir minha oportunidade Alcaenge Prime',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero conhecer o Lakeside.'),
   },
@@ -39,12 +39,12 @@ export const emails = [
       'A partir de hoje, você pode reservar uma unidade no Lakeside, o novo empreendimento da Alcaenge no Central Park, no Pagani, em Palhoça.',
       'Seja para morar ou investir, é o momento de escolher o apartamento que melhor combina com seus planos, com a vantagem de uma condição comercial exclusiva.',
     ],
-    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Durante esse período, as vendas são destinadas exclusivamente aos clientes Alcaenge Prime, antes da abertura ao público e às imobiliárias.' },
+    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Durante esse período, as reservas são destinadas exclusivamente aos clientes Alcaenge Prime, antes da abertura ao público e às imobiliárias.' },
     cta: 'Falar com meu corretor',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero falar com um corretor sobre o Lakeside.'),
   },
   {
-    file: 'email-03-atendimento.html', hero: { file: 'hero-03.jpg', img: 'web-sala16.jpg', pos: 'center 55%', halo: true, alt: 'Perspectiva ilustrada da sala de um apartamento do Lakeside.' },
+    file: 'email-03-atendimento.html', hero: { file: 'hero-03.jpg', img: 'web-portaria3.jpg', pos: 'center 50%', halo: true, alt: 'Perspectiva ilustrada da portaria do Lakeside, com espelho d\'água e jardim.' },
     subject: 'Lakeside: o privilégio de escolher antes de todos.',
     preheader: 'Neste fim de semana, uma experiência de atendimento reservada aos clientes Alcaenge Prime.',
     selo: { t: '', level: 3 },
@@ -53,22 +53,22 @@ export const emails = [
     tipos: [{ q: '1 quarto', m: 'De 33,76 a 34,23 m²' }, { q: '2 quartos', m: 'De 45,58 a 55,92 m²' }],
     tiposNote: 'Opções de suíte e varanda.',
     card2img: 'ambiente-sala.jpg',
-    card2: ['Até 20/12, você tem a oportunidade de escolher sua unidade antes da abertura de vendas ao mercado, com uma condição comercial exclusiva.'],
-    box: { kicker: 'Um atendimento especial para a sua próxima conquista', date: 'Sáb. e dom., 19 e 20/12', text: 'Nossa equipe estará à sua disposição na central de vendas, no Pagani, em Palhoça, para apresentar todos os detalhes do Lakeside.', addr: 'Av. Alexandre Coelho, 501 – Pagani' },
+    card2: ['Até 20/12, você tem a oportunidade de escolher sua unidade antes da abertura de reservas ao mercado, com uma condição comercial exclusiva.'],
+    box: { date: 'Procure seu corretor e\ngaranta sua próxima conquista.', dsize: 28, softbreak: true, text: 'Neste sábado e domingo, 19 e 20/12, você, Cliente Alcaenge Prime, pode conhecer todos os detalhes do Lakeside.', addr: 'Av. Alexandre Coelho, 501 – Pagani' },
     cta: 'Agendar minha visita',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero agendar minha visita ao Lakeside.'),
   },
   {
     file: 'email-04-ultimo-dia.html', hero: { file: 'hero-04.jpg', img: 'web-piscina.jpg', pos: 'center 60%', halo: true, alt: 'Perspectiva ilustrada da piscina com prainha do Lakeside.' },
     subject: 'Últimas horas para aproveitar sua exclusividade Alcaenge Prime.',
-    preheader: 'Amanhã, 21/12, as vendas do Lakeside serão abertas ao público.',
+    preheader: 'Amanhã, 21/12, as reservas do Lakeside serão abertas ao público.',
     selo: { t: 'Último dia', level: 4 },
     h1: 'Hoje, o privilégio de\nescolher ainda é **seu.**',
     card: [
-      'Chegamos ao último dia do período exclusivo de vendas do Lakeside para clientes Alcaenge Prime.',
+      'Chegamos ao último dia do período exclusivo de reservas do Lakeside para clientes Alcaenge Prime.',
       'Até o fim do dia, você ainda pode escolher sua unidade no novo empreendimento da Alcaenge no Central Park e aproveitar sua condição comercial especial.',
     ],
-    box: { kicker: 'Amanhã, 21/12', date: 'Vendas abertas a\ntodo o mercado', text: 'Nossa equipe está à sua disposição na central de vendas e pelo WhatsApp para acompanhar você neste momento de decisão.', wpp: '(48) 99148-4492' },
+    box: { kicker: 'Amanhã, 21/12', date: 'Reservas abertas a\ntodo o mercado', text: 'Nossa equipe está à sua disposição na central de vendas e pelo WhatsApp para acompanhar você neste momento de decisão.', wpp: '(48) 99148-4492' },
     cta: 'Quero aproveitar meu benefício Alcaenge Prime',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero aproveitar meu benefício no Lakeside.'),
   },
@@ -131,13 +131,13 @@ function overlapCard(inner, img, base) {
 }
 
 function box(b, level, base) {
-  const dateSize = [30, 34, 34, 36][level - 1];
+  const dateSize = b.dsize || [30, 34, 34, 36][level - 1];
   return `
           <tr><td class="px" style="padding:6px 40px 8px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
               <td class="cardpad" align="center" background="${base}box-bg.jpg" style="background-color:#1F5F85;background-image:url(\'${base}box-bg.jpg\');background-size:cover;background-position:center;padding:30px 28px;border:1px solid rgba(255,255,255,.28);">
-                <div style="font-family:${FONT};font-size:12px;line-height:18px;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;font-weight:600;">${esc(b.kicker)}</div>
-                <div class="date" style="font-family:${FONT};font-size:${dateSize}px;line-height:${dateSize + 8}px;font-weight:300;color:#FFFFFF;padding:10px 0 12px;">${esc(b.date).replace(/\n/g, "<br>")}</div>
+                ${b.kicker ? `<div style="font-family:${FONT};font-size:12px;line-height:18px;letter-spacing:2.5px;text-transform:uppercase;color:#FFFFFF;font-weight:600;">${esc(b.kicker)}</div>` : ""}
+                <div class="date" style="font-family:${FONT};font-size:${dateSize}px;line-height:${dateSize + 8}px;font-weight:300;color:#FFFFFF;padding:10px 0 12px;">${esc(b.date).replace(/\n/g, b.softbreak ? ' <br class="dbr">' : "<br>")}</div>
                 <div style="height:2px;width:46px;background-color:${ORANGE};margin:0 auto 14px;font-size:0;line-height:0;">&nbsp;</div>
                 <div style="max-width:410px;margin:0 auto;font-family:${FONT};font-size:15px;line-height:24px;color:#F2FBFA;">${esc(b.text).replace(/ (\S+)$/, "&nbsp;$1").replace(/ (de|da|do|e|a|o|na|no|em) (?=\S)/g, " $1&nbsp;")}</div>
                 ${b.addr ? `<div style="margin-top:16px;padding:12px 14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:14px;line-height:20px;color:#FFFFFF;font-weight:600;">&#128205; ${esc(b.addr)}</div>` : ''}
@@ -218,6 +218,7 @@ export function renderEmail(e, { base, sizes }) {
     .px{padding-left:22px !important;padding-right:22px !important;}
     .cardpad{padding:26px 28px !important;}
     .ovl-sp{height:30px !important;}
+    .dbr{display:none !important;}
     .ovl{padding-left:22px !important;padding-right:0 !important;}
     .ovl-img{width:38% !important;}
     .ovl .cardpad{padding:22px 14px 22px 22px !important;}
