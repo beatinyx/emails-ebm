@@ -68,7 +68,7 @@ export const emails = [
       'Chegamos ao último dia do período exclusivo de reservas do Lakeside para clientes Alcaenge Prime.',
       'Até o fim do dia, você ainda pode escolher sua unidade no novo empreendimento da Alcaenge no Central Park e aproveitar sua condição comercial especial.',
     ],
-    box: { kicker: 'Amanhã, 21/12', date: 'Reservas abertas a\ntodo o mercado', text: 'Nossa equipe está à sua disposição na central de vendas e pelo WhatsApp para acompanhar você neste momento de decisão.', wpp: '(48) 99148-4492' },
+    box: { date: 'A partir de amanhã, 21/12,\no Lakeside estará disponível\npara todo o mercado.', dsize: 28, softbreak: true, text: 'Procure seu corretor e escolha sua unidade do Lakeside com condição exclusiva já!' },
     cta: 'Quero aproveitar meu benefício Alcaenge Prime',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero aproveitar meu benefício no Lakeside.'),
   },
