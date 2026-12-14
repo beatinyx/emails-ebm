@@ -44,7 +44,7 @@ export const emails = [
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero falar com um corretor sobre o Lakeside.'),
   },
   {
-    file: 'email-03-atendimento.html', hero: { file: 'hero-03.jpg', img: 'web-sala16.jpg', pos: 'center 55%', halo: true, alt: 'Perspectiva ilustrada da sala de um apartamento do Lakeside.' },
+    file: 'email-03-atendimento.html', hero: { file: 'hero-03.jpg', img: 'web-portaria3.jpg', pos: 'center 50%', halo: true, alt: 'Perspectiva ilustrada da portaria do Lakeside, com espelho d\'água e jardim.' },
     subject: 'Lakeside: o privilégio de escolher antes de todos.',
     preheader: 'Neste fim de semana, uma experiência de atendimento reservada aos clientes Alcaenge Prime.',
     selo: { t: '', level: 3 },
