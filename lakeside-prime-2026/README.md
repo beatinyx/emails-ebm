@@ -20,7 +20,7 @@
 ## Estrutura
 
 - Template único em `_src/emails.mjs`; textos, botões, selo, rodapé e legal são HTML (Montserrat, fallback Arial). Botão com VML para Outlook.
-- Imagens em `images/`: heroes (foto + logos/aréola), textura de água, logos, ícones. Originais pesados ficam em `_src/assets/src-*` (fora do git).
+- Imagens em `images/`: heroes (foto + logos/aréola), textura de água, logos, ícones. Cada imagem tem também uma cópia com o hash no nome (`hero-03.1a2b3c4d.jpg`): o HTML aponta para ela, assim o RD e o CDN nunca reaproveitam uma versão antiga. Originais pesados ficam em `_src/assets/src-*` (fora do git).
 - Mobile: breakpoint 599px.
 
 ## Gerar de novo

@@ -50,6 +50,8 @@ if (!process.env.SKIP_IMAGES) {
   for (const n of ['ico-whatsapp.png', 'ico-site.png']) fs.copyFileSync(path.join(SRC, 'assets', n), path.join(IMG, n));
   fs.copyFileSync(path.join(SRC, 'assets/logo-lakeside.png'), path.join(IMG, 'logo-lakeside.png'));
 }
+const HASHED = /\.[0-9a-f]{8}\.[a-z]+$/;
+for (const f of fs.readdirSync(IMG)) if (HASHED.test(f)) fs.unlinkSync(path.join(IMG, f)); // cópias com hash são regeradas a cada build
 const sizes = {};
 for (const f of fs.readdirSync(IMG)) {
   const im = await loadImage(fs.readFileSync(path.join(IMG, f)));
@@ -59,11 +61,17 @@ for (const f of fs.readdirSync(IMG)) {
 // RD Station precisa de URLs absolutas: por padrão, jsDelivr servindo a pasta images/ da main (só funciona após o merge).
 // Para pré-visualizar localmente: IMG_BASE=images/ npm run build:lakeside-prime
 const base = process.env.IMG_BASE || 'https://cdn.jsdelivr.net/gh/beatinyx/emails-ebm@main/lakeside-prime-2026/images/';
-// cache-busting: ?v=<hash do arquivo> em cada imagem, para navegador/RD/CDN nunca servirem versão antiga
+// cache-busting: o RD Station (e CDNs) guardam a imagem pelo endereço, ignorando ?v=.
+// Por isso cada imagem ganha uma cópia com o hash no nome (hero-03.1a2b3c4d.jpg); o HTML aponta para ela.
 import crypto from 'node:crypto';
-const ver = f => crypto.createHash('md5').update(fs.readFileSync(path.join(IMG, f))).digest('hex').slice(0, 8);
+const hashedName = {};
+for (const f of fs.readdirSync(IMG)) {
+  const ext = path.extname(f); const h = crypto.createHash('md5').update(fs.readFileSync(path.join(IMG, f))).digest('hex').slice(0, 8);
+  hashedName[f] = f.slice(0, -ext.length) + '.' + h + ext;
+}
+for (const f of Object.keys(hashedName)) fs.copyFileSync(path.join(IMG, f), path.join(IMG, hashedName[f]));
 for (const e of emails) {
   let html = renderEmail(e, { base, sizes });
-  for (const f of fs.readdirSync(IMG)) html = html.split(base + f).join(base + f + '?v=' + ver(f));
+  for (const f of Object.keys(hashedName)) html = html.split(base + f).join(base + hashedName[f]);
   fs.writeFileSync(path.join(OUT, e.file), html); console.log('html', e.file);
 }
