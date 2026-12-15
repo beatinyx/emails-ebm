@@ -20,13 +20,13 @@ export const emails = [
     card: [
       'Você já construiu sua história com a Alcaenge. E é por isso que queremos convidar você a conhecer, em primeira mão, o nosso próximo lançamento.',
       { h: 'Lakeside. Vida que emana dentro e fora.' },
-      'O Lakeside nasce no Central Park, um novo destino planejado no Pagani, próximo à região da Pedra Branca, em Palhoça, que tem como inspiração o encontro entre a natureza e a vida urbana do icônico parque de Nova York.',
+      'O Lakeside nasce no Central Park, um novo destino planejado em uma das regiões mais privilegiadas de Palhoça, conectado ao Quadrilátero Pagani, à Pedra Branca, aos Altos da Pedra e ao Passa Vinte. Sua inspiração vem do encontro entre a natureza e a vida urbana do icônico parque de Nova York.',
       'São apartamentos de 1 e 2 quartos, com opções de suíte e varanda, piscina com prainha, espaços gourmet e hall de entrada com cascata.',
       'Uma experiência de morar que se estende para além do empreendimento, pelos caminhos, áreas verdes e espaços de convivência do Central Park.',
     ],
-    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Antes da abertura de reservas ao público, prevista para 21/12, você poderá escolher sua unidade e aproveitar uma condição comercial exclusiva para clientes Alcaenge Prime.' },
-    cta: 'Descobrir minha oportunidade Alcaenge Prime',
-    ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero conhecer o Lakeside.'),
+    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 15 a 20/12', text: 'Antes da abertura de reservas ao público, prevista para 21/12, você terá o privilégio de escolher e reservar sua unidade em primeira mão.', sub: 'Procure seu corretor ou imobiliária de confiança para conhecer as opções disponíveis e realizar sua reserva.' },
+    // (sem botão: a chamada fica dentro do box, em outline)
+    ctaUrl: null,
   },
   {
     file: 'email-02-oportunidade.html', hero: { file: 'hero-02.jpg', img: 'web-fachada2.jpg', pos: 'center 30%', halo: true, alt: 'Fachada do Lakeside, no Central Park, Pagani, Palhoça.' },
@@ -54,7 +54,7 @@ export const emails = [
     tiposNote: 'Opções de suíte e varanda.',
     card2img: 'ambiente-sala.jpg',
     card2: ['Até 20/12, você tem a oportunidade de escolher sua unidade antes da abertura de reservas ao mercado, com uma condição comercial exclusiva.'],
-    box: { date: 'Procure seu corretor e\ngaranta sua próxima conquista.', dsize: 28, softbreak: true, text: 'Neste sábado e domingo, 19 e 20/12, você, Cliente Alcaenge Prime, pode conhecer todos os detalhes do Lakeside.', addr: 'Av. Alexandre Coelho, 501 – Pagani' },
+    box: { date: 'Procure seu corretor e\ngaranta sua próxima conquista.', dsize: 28, softbreak: true, text: 'Você, que é Cliente Alcaenge Prime, pode conhecer todos os detalhes do Lakeside em primeira mão.', addr: 'Av. Alexandre Coelho, 501 – Pagani' },
     cta: 'Agendar minha visita',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero agendar minha visita ao Lakeside.'),
   },
@@ -68,7 +68,7 @@ export const emails = [
       'Chegamos ao último dia do período exclusivo de reservas do Lakeside para clientes Alcaenge Prime.',
       'Até o fim do dia, você ainda pode escolher sua unidade no novo empreendimento da Alcaenge no Central Park e aproveitar sua condição comercial especial.',
     ],
-    box: { kicker: 'Amanhã, 21/12', date: 'Reservas abertas a\ntodo o mercado', text: 'Nossa equipe está à sua disposição na central de vendas e pelo WhatsApp para acompanhar você neste momento de decisão.', wpp: '(48) 99148-4492' },
+    box: { date: 'A partir de amanhã, 21/12,\no Lakeside estará disponível\npara todo o mercado.', dsize: 28, softbreak: true, text: 'Procure seu corretor e escolha sua unidade do Lakeside com condição exclusiva já!' },
     cta: 'Quero aproveitar meu benefício Alcaenge Prime',
     ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero aproveitar meu benefício no Lakeside.'),
   },
@@ -86,7 +86,7 @@ function seloHtml({ t, level }) {
   return `<span style="display:inline-block;padding:${pad};border:${level >= 3 ? 2 : 1}px solid ${bd};background-color:${bg};color:${col};font-family:${FONT};font-size:${fs}px;line-height:${fs + 4}px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">${esc(t)}</span>`;
 }
 
-const p = (t, last, dark) => `<p style="margin:0 0 ${last ? 0 : 16}px;font-family:${FONT};font-size:14.5px;line-height:24px;color:${dark ? '#EAF4F4' : INK};">${rich(t, dark ? TEAL : TEALD)}</p>`;
+const p = (t, last, dark) => `<p style="margin:0 0 ${last ? 0 : 16}px;font-family:${FONT};font-size:14.5px;line-height:24px;color:${dark ? '#EAF4F4' : INK};">${rich(t, dark ? TEAL : TEALD).replace(/(Passa) (Vinte)|(Pedra) (Branca)|(Altos) (da) (Pedra)|(Central) (Park)|(Nova) (York)/g, m => m.replace(/ /g, "&nbsp;"))}</p>`;
 function cardParas(items, dark) {
   return items.map((it, i) => it.h
     ? `<p style="margin:6px 0 12px;font-family:${FONT};font-size:19px;line-height:26px;font-weight:300;color:${dark ? TEAL : TEALD};">${esc(it.h)}</p>`
@@ -140,6 +140,7 @@ function box(b, level, base) {
                 <div class="date" style="font-family:${FONT};font-size:${dateSize}px;line-height:${dateSize + 8}px;font-weight:300;color:#FFFFFF;padding:10px 0 12px;">${esc(b.date).replace(/\n/g, b.softbreak ? ' <br class="dbr">' : "<br>")}</div>
                 <div style="height:2px;width:46px;background-color:${ORANGE};margin:0 auto 14px;font-size:0;line-height:0;">&nbsp;</div>
                 <div style="max-width:410px;margin:0 auto;font-family:${FONT};font-size:15px;line-height:24px;color:#F2FBFA;">${esc(b.text).replace(/ (\S+)$/, "&nbsp;$1").replace(/ (de|da|do|e|a|o|na|no|em) (?=\S)/g, " $1&nbsp;")}</div>
+                ${b.sub ? `<div style="margin-top:20px;border:1.5px solid ${AQUA};padding:18px 10px;font-family:${FONT};font-size:15px;line-height:24px;font-weight:600;color:#FFFFFF;">${esc(b.sub).replace(/ (\S+) (\S+)$/, " $1&nbsp;$2")}</div>` : ''}
                 ${b.addr ? `<div style="margin-top:16px;padding:12px 14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:14px;line-height:20px;color:#FFFFFF;font-weight:600;">&#128205; ${esc(b.addr)}</div>` : ''}
                 ${b.wpp ? `<div style="margin-top:16px;padding:12px 14px;background-color:rgba(9,24,34,.35);font-family:${FONT};font-size:16px;line-height:22px;color:#FFFFFF;font-weight:700;">WhatsApp&nbsp; ${esc(b.wpp)}</div>` : ''}
               </td></tr></table>
@@ -149,7 +150,7 @@ function box(b, level, base) {
 function button(label, url) {
   return `
           <tr><td align="center" class="px" style="padding:20px 40px 40px;">
-            <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${esc(url)}" style="height:58px;v-text-anchor:middle;width:552px;" arcsize="50%" stroke="f" fillcolor="${ORANGE}"><w:anchorlock/><center style="color:#FFFFFF;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">${esc(label)}</center></v:roundrect><![endif]-->
+            <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${esc(url)}" style="height:${label.length > 60 ? 104 : 58}px;v-text-anchor:middle;width:552px;" arcsize="50%" stroke="f" fillcolor="${ORANGE}"><w:anchorlock/><center style="color:#FFFFFF;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">${esc(label)}</center></v:roundrect><![endif]-->
             <!--[if !mso]><!--><a href="${esc(url)}" target="_blank" class="btn" style="display:block;background-color:${ORANGE};color:#FFFFFF;font-family:${FONT};font-size:15px;line-height:20px;font-weight:700;letter-spacing:.4px;text-decoration:none;text-align:center;padding:19px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(236,100,42,.35);mso-hide:all;">${esc(label)}</a><!--<![endif]-->
           </td></tr>`;
 }
@@ -241,7 +242,7 @@ ${e.hero.overlay ? overlayHero(e, base, sizes) : `      <tr><td style="font-size
 `}${wrapStart(base, e.hero.halo)}${e.hero.overlay ? "" : `${e.selo.t ? `      <tr><td align="center" class="px" style="padding:${e.hero.halo ? 100 : 6}px 40px 20px;">${seloHtml(e.selo)}</td></tr>` : ""}
       <tr><td class="px" style="padding:${e.hero.halo && !e.selo.t ? 100 : 0}px 40px 28px;text-align:center;">
         <h1 class="h1" style="margin:0;font-family:${FONT};font-size:${e.h1big ? 38 : 29}px;line-height:${e.h1big ? 46 : 37}px;font-weight:300;color:#FFFFFF;">${rich(e.h1, AQUA).replace(/\n/g, "<br>")}</h1>
-      </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card, !!e.hero.halo) + (e.tipos ? tipos(e) : ''), !!e.hero.halo)}${e.card2 ? overlapCard(cardParas(e.card2, false), e.card2img, base) : ''}${box(e.box, level, base)}${button(e.cta, process.env.CTA_URL || e.ctaUrl)}
+      </td></tr>`}${card(cardParas(e.hero.overlay ? e.card.slice(1) : e.card, !!e.hero.halo) + (e.tipos ? tipos(e) : ''), !!e.hero.halo)}${e.card2 ? overlapCard(cardParas(e.card2, false), e.card2img, base) : ''}${box(e.box, level, base)}${e.cta ? button(e.cta, process.env.CTA_URL || e.ctaUrl) : '<tr><td style="height:40px;font-size:0;line-height:0;">&nbsp;</td></tr>'}
       <tr><td class="px" style="padding:6px 40px 6px;">
         <div style="height:1px;background-color:rgba(255,255,255,.25);font-size:0;line-height:0;margin-bottom:24px;">&nbsp;</div>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
