@@ -24,9 +24,9 @@ export const emails = [
       'São apartamentos de 1 e 2 quartos, com opções de suíte e varanda, piscina com prainha, espaços gourmet e hall de entrada com cascata.',
       'Uma experiência de morar que se estende para além do empreendimento, pelos caminhos, áreas verdes e espaços de convivência do Central Park.',
     ],
-    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 14 a 20/12', text: 'Antes da abertura de reservas ao público, prevista para 21/12, você poderá escolher sua unidade e aproveitar uma condição comercial exclusiva para clientes Alcaenge Prime.' },
-    cta: 'Descobrir minha oportunidade Alcaenge Prime',
-    ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero conhecer o Lakeside.'),
+    box: { kicker: 'Exclusividade Alcaenge Prime', date: 'De 15 a 20/12', text: 'Antes da abertura de reservas ao público, prevista para 21/12, você terá o privilégio de escolher e reservar sua unidade em primeira mão.' },
+    cta: 'Procure seu corretor ou imobiliária de confiança para conhecer as opções disponíveis e realizar sua reserva.',
+    ctaUrl: WPP('Olá! Sou cliente Alcaenge Prime e quero conhecer as opções disponíveis do Lakeside e realizar minha reserva.'),
   },
   {
     file: 'email-02-oportunidade.html', hero: { file: 'hero-02.jpg', img: 'web-fachada2.jpg', pos: 'center 30%', halo: true, alt: 'Fachada do Lakeside, no Central Park, Pagani, Palhoça.' },
@@ -149,7 +149,7 @@ function box(b, level, base) {
 function button(label, url) {
   return `
           <tr><td align="center" class="px" style="padding:20px 40px 40px;">
-            <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${esc(url)}" style="height:58px;v-text-anchor:middle;width:552px;" arcsize="50%" stroke="f" fillcolor="${ORANGE}"><w:anchorlock/><center style="color:#FFFFFF;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">${esc(label)}</center></v:roundrect><![endif]-->
+            <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${esc(url)}" style="height:${label.length > 60 ? 104 : 58}px;v-text-anchor:middle;width:552px;" arcsize="50%" stroke="f" fillcolor="${ORANGE}"><w:anchorlock/><center style="color:#FFFFFF;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">${esc(label)}</center></v:roundrect><![endif]-->
             <!--[if !mso]><!--><a href="${esc(url)}" target="_blank" class="btn" style="display:block;background-color:${ORANGE};color:#FFFFFF;font-family:${FONT};font-size:15px;line-height:20px;font-weight:700;letter-spacing:.4px;text-decoration:none;text-align:center;padding:19px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(236,100,42,.35);mso-hide:all;">${esc(label)}</a><!--<![endif]-->
           </td></tr>`;
 }
