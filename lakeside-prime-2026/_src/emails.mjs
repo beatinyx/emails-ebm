@@ -20,7 +20,7 @@ export const emails = [
     card: [
       'Você já construiu sua história com a Alcaenge. E é por isso que queremos convidar você a conhecer, em primeira mão, o nosso próximo lançamento.',
       { h: 'Lakeside. Vida que emana dentro e fora.' },
-      'O Lakeside nasce no Central Park, um novo destino planejado no Pagani, próximo à região da Pedra Branca, em Palhoça, que tem como inspiração o encontro entre a natureza e a vida urbana do icônico parque de Nova York.',
+      'O Lakeside nasce no Central Park, um novo destino planejado em uma das regiões mais privilegiadas de Palhoça, conectado ao Quadrilátero Pagani, à Pedra Branca, aos Altos da Pedra e ao Passa Vinte. Sua inspiração vem do encontro entre a natureza e a vida urbana do icônico parque de Nova York.',
       'São apartamentos de 1 e 2 quartos, com opções de suíte e varanda, piscina com prainha, espaços gourmet e hall de entrada com cascata.',
       'Uma experiência de morar que se estende para além do empreendimento, pelos caminhos, áreas verdes e espaços de convivência do Central Park.',
     ],
@@ -86,7 +86,7 @@ function seloHtml({ t, level }) {
   return `<span style="display:inline-block;padding:${pad};border:${level >= 3 ? 2 : 1}px solid ${bd};background-color:${bg};color:${col};font-family:${FONT};font-size:${fs}px;line-height:${fs + 4}px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">${esc(t)}</span>`;
 }
 
-const p = (t, last, dark) => `<p style="margin:0 0 ${last ? 0 : 16}px;font-family:${FONT};font-size:14.5px;line-height:24px;color:${dark ? '#EAF4F4' : INK};">${rich(t, dark ? TEAL : TEALD)}</p>`;
+const p = (t, last, dark) => `<p style="margin:0 0 ${last ? 0 : 16}px;font-family:${FONT};font-size:14.5px;line-height:24px;color:${dark ? '#EAF4F4' : INK};">${rich(t, dark ? TEAL : TEALD).replace(/(Passa) (Vinte)|(Pedra) (Branca)|(Altos) (da) (Pedra)|(Central) (Park)|(Nova) (York)/g, m => m.replace(/ /g, "&nbsp;"))}</p>`;
 function cardParas(items, dark) {
   return items.map((it, i) => it.h
     ? `<p style="margin:6px 0 12px;font-family:${FONT};font-size:19px;line-height:26px;font-weight:300;color:${dark ? TEAL : TEALD};">${esc(it.h)}</p>`
